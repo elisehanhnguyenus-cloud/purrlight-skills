@@ -1737,6 +1737,11 @@ chốt. Chuông lắc khi chính chuông hiện đủ; bóng xanh đổi sang m�
   được) trước khi tạo. Sổ bàn giao: `docs/WEB-AUTO-STATE.md`; chữ chờ duyệt: `docs/CHU-CHO-DUYET.md`.
 - Phần shop (28/11): máy chủ xong (81 + 78 test), giỏ hàng xong (129/129 test trên điện thoại và máy tính); cả hai
   đã lên GitHub ở nhánh riêng; chưa soát độc lập, chưa đưa lên Supabase.
+### Ca đêm 28/11
+- Shop v1.2 (máy chủ + giỏ hàng) sửa xong 17 điểm của vòng soát 1; người thứ hai kiểm lại: đúng như báo, test qua hết.
+- Kiểm lại thấy thêm 15 điểm, nặng nhất: có thể bán dư khi Etsy đổi cách tính tồn lúc còn đơn web chưa ghi về Etsy.
+- Đã lưu hai nhánh lên GitHub. Vòng sửa 2 chưa làm (máy khởi động lại 2 lần, hết giờ ca). Chưa đưa gì lên web/Supabase.
+
 ### Còn chờ chị
 1. Tên mới cho màu len **V-03** (velvet, hồng nhạt — tên cũ "Baby pink" có từ cấm). Các tên chị xem lại: V-26
    "Iceblue mix" (= "Ice blue mix"?), V-38 "Snowball · Speckled white", V-39 "Chim Ruyi · White pink" (bỏ tên nhà cung

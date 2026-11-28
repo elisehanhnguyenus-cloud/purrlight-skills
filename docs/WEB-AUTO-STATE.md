@@ -1,13 +1,14 @@
 # Sổ bàn giao giữa các lượt tự động của website (viết lại mỗi lượt, dưới 80 dòng)
 
-Cập nhật: 28/11/2026 00:30 giờ Texas (lượt có chị). Kế hoạch: `docs/LAUNCH-PLAN-2026-11-27.md`. Chữ chờ duyệt:
+Cập nhật: 28/11/2026 07:00 giờ Texas (ca đêm; máy khởi động lại 2 lần, hết giờ trước khi làm vòng sửa 2). Kế hoạch: `docs/LAUNCH-PLAN-2026-11-27.md`. Chữ chờ duyệt:
 `docs/CHU-CHO-DUYET.md`.
 
 ## Nhánh đang làm (nhánh @ commit đã push)
 - purrlight-skills `claude/purrlight-studio-website-kcsuen` @ xem `git log -1` (kế hoạch, sổ này, web cũ trên github.io)
 - purrlight-web `claude/cart-checkout` @ 7d851df (đã ghép máy chủ + giỏ hàng; giao kèo v1.2 sau vòng soát độc lập 28/11)
-- purrlight-web `claude/cart-server` @ 3450715 (máy chủ shop v1.1: schema shop, shop-catalog/checkout/webhook)
-- purrlight-web `claude/cart-front` @ a320f36 (giỏ hàng trên web: cart.js, cart.html, order/thanks.html)
+- purrlight-web `claude/cart-server` @ afaa5b1 (máy chủ shop v1.2, đã soát lại 28/11; còn điểm chưa sửa ở dưới)
+- purrlight-web `claude/cart-front` @ 3a89fdc (giỏ hàng v1.2, build-public.js, _headers; đã soát lại 28/11)
+- `claude/cart-checkout` CHƯA ghép hai nhánh trên (ghép sau vòng sửa 2).
 - Không đụng: `claude/journal-blog` và PR nháp số 1 (phiên Journal).
 
 ## Việc theo kế hoạch
@@ -15,8 +16,8 @@ Cập nhật: 28/11/2026 00:30 giờ Texas (lượt có chị). Kế hoạch: `d
 |---|---|
 | Giao kèo shop v1.1 | xong 28/11 |
 | Kéo dữ liệu món từ Etsy (etsy-catalog, vietdelight.listing_details) | xong, đang chạy trên Supabase từ 28/11 |
-| Máy chủ shop (schema shop + 3 hàm) | soát độc lập 28/11: 17 điểm thật (2 nặng); ĐANG SỬA theo giao kèo v1.2 trong /home/user/pw-server (lượt có chị, chạy nền); CHƯA đưa lên Supabase |
-| Giỏ hàng trên web | soát độc lập 28/11; ĐANG SỬA theo v1.2 trong /home/user/pw-front (chạy nền); sau ghép: 129/129 cả hai cỡ màn hình |
+| Máy chủ shop (schema shop + 3 hàm) | v1.2 xong và soát lại 28/11: test 93/93 + 99/99; người soát thấy 7 điểm mới (mục dưới). Vòng sửa 2 CHƯA làm. CHƯA đưa lên Supabase |
+| Giỏ hàng trên web | v1.2 xong và soát lại 28/11: 165/165 cả hai cỡ màn hình; 8 điểm mới (mục dưới). Vòng sửa 2 CHƯA làm |
 | Ghép cart-front + cart-server vào claude/cart-checkout | xong 28/11 (8fb20cc); test máy chủ 81 + 78, giỏ hàng 129/129 |
 | Lịch chạy shop_sync_from_etsy, đồng bộ Etsy dày hơn | chưa làm; đổi lịch database là việc của lượt có chị |
 | Trang quản lý (tồn kho, bật tắt món, banner) | chưa làm (tuần 05–11/12) |
@@ -28,7 +29,8 @@ Cập nhật: 28/11/2026 00:30 giờ Texas (lượt có chị). Kế hoạch: `d
 
 ## Đã soát độc lập
 - Sửa trang xác nhận booth: hai vòng đến 9e371e0; bản ffa8f42 chỉ tự test.
-- Shop: vòng 1 xong 28/11 (4 người soát + kiểm lại); đang sửa; sau khi sửa có người thứ hai kiểm lại từng điểm.
+- Shop: vòng 1 xong 28/11 (4 người soát + kiểm lại). Bản sửa afaa5b1 (máy chủ) và 3a89fdc (giỏ hàng) đã có người thứ hai kiểm lại 28/11.
+  Kết quả kiểm lại đầy đủ: scratchpad shop-review/fix-result.json của phiên (có thể mất khi máy dọn).
 
 ## Chờ chị (hỏi lần đầu)
 1. 27/11 — Tài khoản Cloudflare, Stripe; mua tên miền; đăng nhập connector Cloudflare (hạn theo kế hoạch 04/12).
@@ -46,8 +48,17 @@ Cập nhật: 28/11/2026 00:30 giờ Texas (lượt có chị). Kế hoạch: `d
 - Etsy ghi tồn 1–3: Woodland và cừu mỗi loại 1; hươu, ngựa mỗi màu 1; vịt 2; elf mỗi kiểu 2; túi ruy băng 3.
 - Listing 4441155057 là phí ship quốc tế, không phải món.
 
-## Phát hiện bảo mật chưa sửa
-- Chưa có CSP trên các trang (thấp).
+## Phát hiện bảo mật chưa sửa (shop: từ lần kiểm lại 28/11, sửa ở vòng 2)
+- Máy chủ N1 (vừa): Etsy đổi cách tính tồn khi còn đơn web chưa ghi về Etsy → có thể bán dư. Hướng sửa: món đó ngưng
+  bán trên web tới khi ghi xong. N3 (thấp, cùng hướng): giá trị lựa chọn gõ lại trên Etsy → đơn chờ ở lại chỗ cũ.
+- Máy chủ N2 (thấp–vừa): đồng bộ Etsy hỏng liên tục thì shop vẫn mở trên số cũ → đóng khi dữ liệu quá 3 giờ.
+- Máy chủ thấp: N5 README thiếu ghi chú cf-connecting-ip; N6 giữ chỗ lúc thử còn khóa hàng 35 phút sau khi mở;
+  N7 etsy-catalog đổi token Etsy 46 lần/ngày (dùng lại token còn hạn); N4 bước soát tay trước khi mở là bắt buộc.
+- Giỏ hàng N1 (thấp–vừa): báo "together" khi lựa chọn thật sự hết (cần catalog báo nhóm tồn `u`).
+- Giỏ hàng N6 (vừa trước khi có Cloudflare): deploy-pages.sh và README chưa chạy build-public --catalog-url.
+- Giỏ hàng thấp: N2 hết 35 phút giữ chỗ thì Checkout bỏ món không báo; N3 phí ship sau 409; N7 build lấy file
+  chưa commit; N8 thử CSP với popup Tally trên trình duyệt thật; 404.html dùng đường dẫn /purrlight-skills/.
+- CSP: đã có trong _headers (nhánh cart-front), chưa lên đâu.
 - Sveltia CMS của trang admin ghim 0.233.0 (chưa thấy cảnh báo bảo mật).
 
 ## Lịch tự động (bắn vào chính cuộc trò chuyện này)

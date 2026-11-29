@@ -1,6 +1,6 @@
 {
   "name": "deep-critique",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Phản biện 10 vòng săn điểm mù — 10-round adversarial critique for business decisions. Skill /deep-critique + agent deep-critic: mỗi vòng một lăng kính, cấm lặp lại phát hiện cũ, mọi phát hiện kèm cách kiểm chứng rẻ nhất. Có thư viện lăng kính ngành e-commerce nạp theo nhu cầu.",
   "author": {
     "name": "PURRLIGHT STUDIO LLC"

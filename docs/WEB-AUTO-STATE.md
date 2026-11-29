@@ -1,6 +1,6 @@
 # Sổ bàn giao giữa các lượt tự động của website (viết lại mỗi lượt, dưới 80 dòng)
 
-Cập nhật: 28/11/2026 07:00 giờ Texas (ca đêm; máy khởi động lại 2 lần, hết giờ trước khi làm vòng sửa 2). Kế hoạch: `docs/LAUNCH-PLAN-2026-11-27.md`. Chữ chờ duyệt:
+TẠM DỪNG 29/11 theo lời chị: cả 6 lịch tự động đã tắt (không xóa), không việc nền nào chạy. Cập nhật: 28/11/2026 07:00 giờ Texas (ca đêm; máy khởi động lại 2 lần, hết giờ trước khi làm vòng sửa 2). Kế hoạch: `docs/LAUNCH-PLAN-2026-11-27.md`. Chữ chờ duyệt:
 `docs/CHU-CHO-DUYET.md`.
 
 ## Nhánh đang làm (nhánh @ commit đã push)

@@ -1,14 +1,13 @@
 # Sổ bàn giao giữa các lượt tự động của website (viết lại mỗi lượt, dưới 80 dòng)
 
-TẠM DỪNG 29/11 theo lời chị: cả 6 lịch tự động đã tắt (không xóa), không việc nền nào chạy. Cập nhật: 28/11/2026 07:00 giờ Texas (ca đêm; máy khởi động lại 2 lần, hết giờ trước khi làm vòng sửa 2). Kế hoạch: `docs/LAUNCH-PLAN-2026-11-27.md`. Chữ chờ duyệt:
+TẠM DỪNG 29/11 theo lời chị: cả 6 lịch tự động đã tắt (không xóa), không việc nền nào chạy. Cập nhật: 11/12/2026 (chị bảo "làm tiếp shop": vòng sửa 2 xong và đã ghép; lịch vẫn tắt). Kế hoạch: `docs/LAUNCH-PLAN-2026-11-27.md`. Chữ chờ duyệt:
 `docs/CHU-CHO-DUYET.md`.
 
 ## Nhánh đang làm (nhánh @ commit đã push)
 - purrlight-skills `claude/purrlight-studio-website-kcsuen` @ xem `git log -1` (kế hoạch, sổ này, web cũ trên github.io)
-- purrlight-web `claude/cart-checkout` @ 7d851df (đã ghép máy chủ + giỏ hàng; giao kèo v1.2 sau vòng soát độc lập 28/11)
-- purrlight-web `claude/cart-server` @ afaa5b1 (máy chủ shop v1.2, đã soát lại 28/11; còn điểm chưa sửa ở dưới)
-- purrlight-web `claude/cart-front` @ 3a89fdc (giỏ hàng v1.2, build-public.js, _headers; đã soát lại 28/11)
-- `claude/cart-checkout` CHƯA ghép hai nhánh trên (ghép sau vòng sửa 2).
+- purrlight-web `claude/cart-checkout` @ 7a3aee4 (đã ghép máy chủ + giỏ hàng sau vòng sửa 2; test: máy chủ 93, cơ sở dữ liệu 101, check-site OK, trình duyệt r2 OK)
+- purrlight-web `claude/cart-server` @ 4245bd8 (máy chủ shop, vòng sửa 2)
+- purrlight-web `claude/cart-front` @ 49bf431 (giỏ hàng, build-public.js, _headers, vòng sửa 2)
 - Không đụng: `claude/journal-blog` và PR nháp số 1 (phiên Journal).
 
 ## Việc theo kế hoạch
@@ -16,8 +15,8 @@ TẠM DỪNG 29/11 theo lời chị: cả 6 lịch tự động đã tắt (khô
 |---|---|
 | Giao kèo shop v1.1 | xong 28/11 |
 | Kéo dữ liệu món từ Etsy (etsy-catalog, vietdelight.listing_details) | xong, đang chạy trên Supabase từ 28/11 |
-| Máy chủ shop (schema shop + 3 hàm) | v1.2 xong và soát lại 28/11: test 93/93 + 99/99; người soát thấy 7 điểm mới (mục dưới). Vòng sửa 2 CHƯA làm. CHƯA đưa lên Supabase |
-| Giỏ hàng trên web | v1.2 xong và soát lại 28/11: 165/165 cả hai cỡ màn hình; 8 điểm mới (mục dưới). Vòng sửa 2 CHƯA làm |
+| Máy chủ shop (schema shop + 3 hàm) | vòng sửa 2 xong 11/12, người soát độc lập đã đọc lại; CHƯA đưa lên Supabase |
+| Giỏ hàng trên web | vòng sửa 2 xong 11/12 và đã có người soát độc lập đọc lại. Bộ thử trình duyệt cũ 165 điểm MẤT (máy mới); chỉ còn bộ nhỏ r2.js cho chỗ vừa sửa. Chưa thử giao diện trang món sau lần đọc lại số liệu |
 | Ghép cart-front + cart-server vào claude/cart-checkout | xong 28/11 (8fb20cc); test máy chủ 81 + 78, giỏ hàng 129/129 |
 | Lịch chạy shop_sync_from_etsy, đồng bộ Etsy dày hơn | chưa làm; đổi lịch database là việc của lượt có chị |
 | Trang quản lý (tồn kho, bật tắt món, banner) | chưa làm (tuần 05–11/12) |
@@ -48,17 +47,15 @@ TẠM DỪNG 29/11 theo lời chị: cả 6 lịch tự động đã tắt (khô
 - Etsy ghi tồn 1–3: Woodland và cừu mỗi loại 1; hươu, ngựa mỗi màu 1; vịt 2; elf mỗi kiểu 2; túi ruy băng 3.
 - Listing 4441155057 là phí ship quốc tế, không phải món.
 
-## Phát hiện bảo mật chưa sửa (shop: từ lần kiểm lại 28/11, sửa ở vòng 2)
-- Máy chủ N1 (vừa): Etsy đổi cách tính tồn khi còn đơn web chưa ghi về Etsy → có thể bán dư. Hướng sửa: món đó ngưng
-  bán trên web tới khi ghi xong. N3 (thấp, cùng hướng): giá trị lựa chọn gõ lại trên Etsy → đơn chờ ở lại chỗ cũ.
-- Máy chủ N2 (thấp–vừa): đồng bộ Etsy hỏng liên tục thì shop vẫn mở trên số cũ → đóng khi dữ liệu quá 3 giờ.
-- Máy chủ thấp: N5 README thiếu ghi chú cf-connecting-ip; N6 giữ chỗ lúc thử còn khóa hàng 35 phút sau khi mở;
-  N7 etsy-catalog đổi token Etsy 46 lần/ngày (dùng lại token còn hạn); N4 bước soát tay trước khi mở là bắt buộc.
-- Giỏ hàng N1 (thấp–vừa): báo "together" khi lựa chọn thật sự hết (cần catalog báo nhóm tồn `u`).
-- Giỏ hàng N6 (vừa trước khi có Cloudflare): deploy-pages.sh và README chưa chạy build-public --catalog-url.
-- Giỏ hàng thấp: N2 hết 35 phút giữ chỗ thì Checkout bỏ món không báo; N3 phí ship sau 409; N7 build lấy file
-  chưa commit; N8 thử CSP với popup Tally trên trình duyệt thật; 404.html dùng đường dẫn /purrlight-skills/.
-- CSP: đã có trong _headers (nhánh cart-front), chưa lên đâu.
+## Còn lại sau vòng sửa 2 (đã biết, chưa sửa)
+- Máy chủ: chưa kiểm kiểu dữ liệu Deno (máy không có deno). Hàm `vietdelight_token_get` không nằm trong kho: trước khi
+  đưa lên, xem tên khóa của nó (README, mục token). Ô `sync_source_at` lấy giờ mới nhất của listing_details: nếu có việc
+  khác (etsy-sync ban đêm) cũng ghi vào đó thì "dữ liệu mới" có thể là tín hiệu giả (chưa kiểm).
+- Máy chủ: giá trị lựa chọn gõ lại trên Etsy → đơn chờ ở lại chỗ cũ; giữ chỗ lúc thử còn khóa hàng 35 phút sau khi mở;
+  `cf-connecting-ip` giả được (đã ghi trong README).
+- Giỏ hàng: khách đã trả nhưng không về trang cảm ơn vẫn thấy món là còn bán tới 35 phút; thử CSP với popup Tally trên
+  trình duyệt thật; trang món chỉ theo số liệu mới khi danh sách lựa chọn không đổi.
+- Việc chị quyết trước khi mở: 12 giá trên web thấp hơn Etsy (cổng giá sẽ chặn đưa lên tới khi sửa).
 - Sveltia CMS của trang admin ghim 0.233.0 (chưa thấy cảnh báo bảo mật).
 
 ## Lịch tự động (bắn vào chính cuộc trò chuyện này)

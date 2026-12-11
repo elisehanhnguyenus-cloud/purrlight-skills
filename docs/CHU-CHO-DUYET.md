@@ -27,6 +27,11 @@ của chị, rồi chuyển xuống mục "Đã duyệt".
 - Something in your cart is no longer available, so we took it out.
 - We have {n} of {name} left, so we updated your cart.
 - {name} just sold out. It is no longer in your total.
+- We can hold {n} of {name} for this order, so we updated your cart.   (thêm 11/12)
+- We can't hold that many of {name} together. Please lower one of the amounts.   (thêm 11/12)
+- We can't hold all of {name} together. Please take one of them out.   (thêm 11/12)
+- One order can hold up to {n} pieces. Please lower the amounts, then press Checkout again.   (thêm 11/12)
+- US shipping for this order is now {price}. · US shipping for this order is now free.   (thêm 11/12)
 - Some pieces just changed. Please look over your cart, then try again.
 - {name} is now {price}. · Please look over the new total, then press Checkout again.
 - Some prices just changed. Please refresh the page, then try again.

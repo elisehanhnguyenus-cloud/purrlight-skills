@@ -18,6 +18,31 @@ Bản nháp từ phiên Etsy-shop: `drafts/privacy-policy.md`, `drafts/terms-of-
 nhánh `claude/cart-checkout`. Ghi chú bàn giao của phiên đó nói chị đã duyệt nội dung trong chat của phiên đó ngày
 28/11; bên này chưa thấy tin của chị, nên vẫn để chờ chị xác nhận khi đưa lên.
 
+## G5. Ba món mới từ Etsy (12/12/2026, `js/products.js`, nhánh `claude/cart-front` của purrlight-web)
+Chị nhắn "ok đưa lên" cho 3 món. Chữ dưới đây em viết từ listing Etsy, chỉ lấy điều đã chắc; các chỗ Etsy còn ghi
+"[FILL]" / "[CONFIRM]" (chất liệu búp bê thánh, móc khóa và nam châm của vòng ảnh) em bỏ ra. Ảnh: ảnh Etsy của chị,
+cắt vuông (vòng ảnh dùng ảnh 5 vòng trên bàn gỗ, không dùng ảnh có mặt em bé).
+
+**Crochet Saint & Rosary Gift Box** — Faith & Milestones, $47 (8 thánh, cùng giá), bán trong giỏ hàng
+- A little crocheted saint and a one-decade rosary in a gift box, for a Confirmation, a godchild or a sponsor.
+- Thân bài + 6 dòng chi tiết: cao ~12 cm; tràng hạt cotton bọc hạt gỗ, thánh giá hợp kim, dài 7–9.5 in; túi vải,
+  thẻ cầu nguyện, thẻ gỗ, thiệp, hộp đen; ghi tên miễn phí; "A devotional keepsake for display. Contains small
+  parts; not for children under 14"; gửi từ Pearland trong 2–4 ngày.
+
+**Crochet Wreath Photo Ornament** — Heritage & Celebration, $11, KHÔNG bán trong giỏ (cần ảnh khách): nút Buy on Etsy
+- A 3-inch crochet wreath with your photo under a clear glass dome, for the tree or a gift.
+- Chi tiết: vòng ~3 in, ô ảnh ~1.5 in; gửi ảnh qua Etsy Messages trong 24 giờ; làm theo đơn, gửi 1–2 ngày sau khi
+  nhận ảnh; có phần nhỏ và kính, tránh trẻ dưới 3 tuổi và thú cưng.
+
+**Beret Bear Bag Charm** — Little Things, from $20 (Cocoa, Caramel, Yuki $20; bộ 2 $38; bộ 3 $56), bán trong giỏ
+- A fuzzy crochet bear in a knit beret and scarf, on a gold-tone clasp for a bag, backpack or keys.
+- Chi tiết: cao ~10 cm; len xù, mắt nhựa, móc khóa mạ vàng; 1 con hoặc bộ 2–3; có phần nhỏ, không cho trẻ dưới 14;
+  chỉ lau nhẹ; gửi từ Pearland trong 1–2 ngày.
+
+Em thấy listing Etsy của gấu ghi chưa khớp (chị nên sửa trên Etsy): mô tả nói Duo $36 / Trio $52 nhưng lựa chọn là
+$38 / $56; mô tả gọi gấu trắng là "Snow" nhưng lựa chọn là "Yuki"; mô tả ghi "Hand-crocheted in the USA". Trên web em
+không ghi nơi móc.
+
 ## Đã duyệt
 - 27/11/2026: dòng ghi chú cuối trang xác nhận booth (`DESK_CONFIG.recordLine`), chị nhắn "Ok duyệt dòng chữ mới".
 - 12/12/2026: G1 (toàn bộ chữ giỏ hàng dưới đây, kể cả 5 dòng thêm 11/12), chị nhắn "ok G1".

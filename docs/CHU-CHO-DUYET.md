@@ -43,7 +43,7 @@ Em thấy listing Etsy của gấu ghi chưa khớp (chị nên sửa trên Etsy
 $38 / $56; mô tả gọi gấu trắng là "Snow" nhưng lựa chọn là "Yuki"; mô tả ghi "Hand-crocheted in the USA". Trên web em
 không ghi nơi móc.
 
-## G6. Ảnh nhiều tấm trên trang món (12/12/2026, `js/main.js`, nhánh `claude/cart-checkout` của purrlight-web)
+## G6. ĐÃ DUYỆT 12/12/2026 — Ảnh nhiều tấm trên trang món (12/12/2026, `js/main.js`, nhánh `claude/cart-checkout` của purrlight-web)
 Chữ mới chỉ là chữ đọc cho người dùng đọc màn hình (khách thường không thấy):
 - Nhóm ảnh nhỏ: "Photos of <tên món>"
 - Mỗi ảnh nhỏ: "Photo 3 of 6"
@@ -53,6 +53,7 @@ Nút lựa chọn dùng lại chữ cũ ("Options", "sold out", "Only N left"), 
 ## Đã duyệt
 - 27/11/2026: dòng ghi chú cuối trang xác nhận booth (`DESK_CONFIG.recordLine`), chị nhắn "Ok duyệt dòng chữ mới".
 - 12/12/2026: G1 (toàn bộ chữ giỏ hàng dưới đây, kể cả 5 dòng thêm 11/12), chị nhắn "ok G1".
+- 12/12/2026: G6 (chữ cho người đọc màn hình của dải ảnh trang món), chị nhắn "ok G6". Chị chưa nhắn "ok G5" (3 món mới).
 
 ### G1. Giỏ hàng trên web — ĐÃ DUYỆT 12/12/2026, chị nhắn "ok G1" (28/11/2026, `js/cart.js` mảng `T`, nhánh `claude/cart-front` của purrlight-web)
 

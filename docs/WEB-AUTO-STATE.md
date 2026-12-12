@@ -185,4 +185,19 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
   ảnh quảng cáo/chữ "Free…", ảnh giống ảnh dựng AI vẫn loại. Không thêm: calico (bé cắn thú bông), dragon-pattern, white-cat,
   british-shorthair (không có ảnh phù hợp) → các món này vẫn 1 ảnh.
 - Chữ mới cho khách: mục G6 trong CHU-CHO-DUYET.md (chữ cho người đọc màn hình).
+- 12/12 (sau): bấm lựa chọn → ảnh đổi theo (`optPhoto` trong `js/products.js`, tên lựa chọn → vị trí trong gallery; `showOptPhoto` trong
+  `js/cart.js`). Mới có 3 món: knitted-woodland-garden (Pear, Carrot, Oak tree, Collection), christmas-elf (boy/girl/set),
+  beret-bear-bag-charm (Cocoa/Yuki/Caramel/sets). Thử trên địa chỉ xem thử: đúng ảnh, 0 lỗi. Các món còn lại chưa có ảnh riêng cho từng lựa chọn;
+  dữ liệu Etsy trong Supabase (`vietdelight.listing_details.variations`) có mã giá trị lựa chọn nhưng KHÔNG có ảnh gắn với lựa chọn
+  (Etsy trả ảnh–lựa chọn ở endpoint riêng, chưa lấy).
+- 12/12 SEO (kiểm trên địa chỉ xem thử): trang chủ có title/description/canonical/OG + JSON-LD Organization, NHƯNG canonical và og trỏ github.io;
+  `product.html` là một trang chung, chữ món do JS vẽ (HTML gốc: title "Product — Purrlight Studio", h1 rỗng, không JSON-LD Product);
+  shop.html không có link món trong HTML gốc; chưa có sitemap.xml, llms.txt; robots.txt của repo chưa có (xem thử đang dùng bản Cloudflare chỉ có chú thích).
+  Đề nghị chờ chị duyệt: dựng sẵn mỗi món một trang HTML lúc build (title/description/canonical/OG/JSON-LD Product) + sitemap.xml + robots.txt + llms.txt
+  + đổi canonical sang studiopurrlight.com lúc "chạy".
+- 12/12 thuế: chị đồng ý bật Stripe Tax (chưa bật). Code đã sẵn (tax_behavior exclusive, tax_code goods/shipping). Việc còn: chị cài Stripe Tax trong
+  Sandbox (địa chỉ gốc Pearland TX, đăng ký Texas), rồi em đặt `shop.settings.automatic_tax=true` (attended) và thử Texas/bang khác.
+  `vietdelight.orders` (Supabase) đã có 160 đơn Etsy (07/2025–12/2026) + 70 đơn Square, KHÔNG lưu bang giao hàng; muốn theo dõi ngưỡng thuế theo bang
+  cần lưu thêm `ship_state` (chỉ bang) cho đơn web (webhook) và đơn Etsy (sync) — chờ chị duyệt.
+- 12/12 dashboard riêng: chị hỏi; repo chỉ có `admin/` (Decap CMS cho nội dung, chưa dùng). Đề xuất bên dưới trong câu trả lời, chờ chị chọn.
 

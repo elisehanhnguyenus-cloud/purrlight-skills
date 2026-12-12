@@ -106,6 +106,15 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
   trạng thái clientTransferProhibited, nameserver vẫn là aurora/nebula.dns-parking.com (của Hostinger).
   Chị đã xác minh email, bật 2FA Hostinger, bật Auto-renew; Privacy protection bật; Domain Shield không mua.
   Connector Cloudflare: đăng nhập cũ bị từ chối 12/12 → chị phải đăng nhập lại trong claude.ai Connectors.
+- 12/12 04:25Z: chị thêm studiopurrlight.com vào Cloudflare (gói Free, account id 838ea65b1624ca9c89d085d97a7cc64e) và
+  đổi nameserver ở Hostinger. RDAP: KAREEM.NS.CLOUDFLARE.COM, VITA.NS.CLOUDFLARE.COM; DNSSEC tắt. Bảng DNS giữ bản quét:
+  A @ 2.57.91.91 + CNAME www (trang chờ Hostinger, sẽ thay khi nối web), MX "." + SPF -all + DMARC reject (giữ).
+  Connector "Cloudflare Developer Platform" là bản cũ (chỉ D1/KV/R2/xem Workers) → không thêm zone, DNS hay Pages được.
+  Cách làm: chị tạo Account API token (Pages Edit + DNS Edit cho studiopurrlight.com), lưu làm network secret cho
+  api.cloudflare.com (host đã có trong allowlist). Wrangler 4.173.1 cài ở scratchpad; dùng CLOUDFLARE_API_TOKEN giả.
+  `node tools/build-public.js --catalog-url …` (ra public/ ở gốc repo) qua: 199 file, 15 MB, 28 giá khớp.
+  Kế hoạch: chỉ đưa bản xem thử (--branch, địa chỉ *.pages.dev); KHÔNG đưa bản production, KHÔNG nối tên miền trước
+  "chạy" (DEPLOY-HOLD).
 - Script cài đặt của môi trường (`npm install -g deno || true`) chưa được thử trên máy mới.
 - Mạng của môi trường là danh sách giới hạn (20 host); thiếu host nào thì đề nghị thêm bằng update_environment.
 

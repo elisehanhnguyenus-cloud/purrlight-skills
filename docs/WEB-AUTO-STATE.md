@@ -200,4 +200,14 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
   `vietdelight.orders` (Supabase) đã có 160 đơn Etsy (07/2025–12/2026) + 70 đơn Square, KHÔNG lưu bang giao hàng; muốn theo dõi ngưỡng thuế theo bang
   cần lưu thêm `ship_state` (chỉ bang) cho đơn web (webhook) và đơn Etsy (sync) — chờ chị duyệt.
 - 12/12 dashboard riêng: chị hỏi; repo chỉ có `admin/` (Decap CMS cho nội dung, chưa dùng). Đề xuất bên dưới trong câu trả lời, chờ chị chọn.
-
+- 12/12 SEO XONG trên địa chỉ xem thử (purrlight-web `claude/cart-checkout`, các commit 5583c79,55ff878,c623bfb): `tools/build-seo.js` (gọi từ `build-public.js`) dựng
+  `product-<id>.html` cho 34 món (title, description, canonical `https://studiopurrlight.com/product-<id>`, og/twitter, JSON-LD Product + BreadcrumbList, chữ/giá/ảnh có sẵn
+  trong HTML gốc), danh sách món trong `<noscript>` của shop.html, `sitemap.xml` (40 địa chỉ), `robots.txt`, `llms.txt`. `product.html` (trang chung) là noindex;
+  link cũ `product?id=…` tự chuyển sang `product-<id>`. Các trang khác đã đổi canonical/og sang studiopurrlight.com.
+  Kiểm bằng trình duyệt (máy tính 1280 + điện thoại 390): h1/title đúng, JSON-LD hợp lệ, ảnh đổi theo lựa chọn, Add to Cart bật, link cũ chuyển đúng, 34 thẻ ở shop, 0 lỗi, không tràn ngang.
+  Địa chỉ xem thử luôn có `x-robots-tag: noindex` nên Google không lấy bản này. Link thẻ món dùng `.html` (để chạy được cả trên GitHub Pages cũ); Cloudflare chuyển 307 sang địa chỉ không đuôi.
+  LÚC "CHẠY": nộp sitemap.xml trong Google Search Console; Cloudflare có thể thêm khối robots.txt riêng (chặn AI) khi gắn tên miền — kiểm lại; không ai bảo đảm thứ hạng.
+- 12/12 dashboard: chị nhớ đã yêu cầu — đúng. Đã có: `docs/ADMIN-DASHBOARD-PLAN-2026-10-20.md` (trang sửa nội dung bằng CMS, đã bỏ phương án Supabase lúc đó),
+  `docs/ADMIN-SPIKE-0A-HUONG-DAN.md`, commit 62485de, `admin/` trong purrlight-web (chưa bao giờ đưa lên), và mục "Dashboard của chị" trong LAUNCH-PLAN-2026-11-27.md
+  (tiền/đơn = Stripe Dashboard; tồn kho, ẩn/hiện, banner = trang quản lý riêng, đăng nhập bằng email của chị, có Cloudflare Access chắn trước; hẹn tuần 05–11/12, chưa làm).
+  Chị đã duyệt làm (12/12). Việc đầu tiên: kiểm `auth.users` và cấu hình Auth của Supabase trước khi chọn cách đăng nhập (không làm hỏng ứng dụng khác dùng chung dự án).

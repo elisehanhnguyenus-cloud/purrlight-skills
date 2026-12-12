@@ -86,6 +86,16 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
   4441155057 ("International shipping service", không phải món bán). Hỏi chị có đưa 3 món lên web không.
 - CÒN LẠI: (a) quy tắc giá web cho từng lựa chọn (chờ chị) → sửa SQL thu theo giá web; (b) tên miền → SHOP_ORIGINS /
   SHOP_TEST_ORIGINS; (c) chị dán khóa thử Stripe + webhook secret trong Supabase; (d) README Deploy bước 6–9.
+- 12/12 03:00–03:40Z (chị: "1. ok" giá web, "4. ok đưa lên luôn" 3 món, rồi "ok đưa lên"):
+  * GIÁ WEB: migration `20261212000100_shop_web_price.sql` ĐÃ ÁP lên Supabase (qua API, đúng từng byte; md5 thân 5 hàm
+    khớp file). `products.web_off_cents` = 12 món ($2, Linen Pocket Doll $4) từ `server/catalog/web-prices.json`.
+    Soát độc lập xong, đã sửa các điểm "should fix" (danh sách không ghi số thì GIỮ số cũ; tool chặn file sai).
+    check-site --catalog-url: 28 giá khớp. Không cần deploy lại Edge Functions.
+  * 3 MÓN MỚI: saint-rosary-gift-box ($47, bán), photo-ornament-wreath ($11, KHÔNG bán trong giỏ: ảnh khách → Etsy),
+    beret-bear-bag-charm (from $20, bán). Ảnh Etsy của chị cắt vuông. Đã vào máy chủ (34 món, 165 lựa chọn, 12 ẩn:
+    thêm "Personalize name" của gấu). Chữ chờ chị duyệt: CHU-CHO-DUYET G5.
+  * "ok đưa lên" KHÔNG phải lệnh "chạy": web vẫn khóa tới 25/12 (DEPLOY-HOLD); web mới cần tên miền + Cloudflare trước.
+  * Nhánh: cart-server 3ae37ed, cart-front 2dc662d, cart-checkout a8c9582 (đã push). Bài thử 97/97 và 113/113.
 - Script cài đặt của môi trường (`npm install -g deno || true`) chưa được thử trên máy mới.
 - Mạng của môi trường là danh sách giới hạn (20 host); thiếu host nào thì đề nghị thêm bằng update_environment.
 

@@ -75,6 +75,11 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
   deploy + SHOP_RATE_SALT CHƯA chạy, chờ chị bấm cho phép. Secrets hiện có: ETSY_API_KEYSTRING, ETSY_SHARED_SECRET,
   SQUARE_ACCESS_TOKEN (+ các biến SUPABASE_*). Không có CRON_SECRET: etsy-catalog dùng hàm vault `vietdelight_cron_secret_ok`.
   etsy-catalog đang chạy là bản 4; muốn quay lại thì lấy thân hàm qua `GET /v1/projects/<ref>/functions/etsy-catalog/body` TRƯỚC khi deploy.
+- 12/12 02:10Z: chị cho phép → ĐÃ đặt SHOP_RATE_SALT và deploy 4 hàm (CLI `--use-api --yes`, từ cart-checkout 7a3aee4):
+  shop-catalog v1, shop-checkout v1, shop-webhook v1, etsy-catalog v6. Thử: shop-catalog trả `open:false` (31 món),
+  shop-webhook 503 closed, shop-checkout từ chối, etsy-catalog không có secret → 403. etsy-sync / etsy-connect /
+  square-sync giữ nguyên mã băm (số bản tăng 1 chỉ vì đặt secret).
+- 12/12 02:13Z: ĐÃ áp migration `shop_etsy_catalog_job` (hai job `shop-etsy-catalog-15`, `-45`). Xem `vietdelight.sync_log`.
 - Script cài đặt của môi trường (`npm install -g deno || true`) chưa được thử trên máy mới.
 - Mạng của môi trường là danh sách giới hạn (20 host); thiếu host nào thì đề nghị thêm bằng update_environment.
 

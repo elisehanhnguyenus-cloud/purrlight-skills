@@ -101,8 +101,11 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
   SHOP_ORIGINS = https://studiopurrlight.com,https://www.studiopurrlight.com; dựng Cloudflare Pages từ `public/`.
 - 12/12: Cloudflare không bán mới được studiopurrlight.com → chị mua ở Hostinger (1 năm $5.99, KHÔNG Domain Shield,
   bật auto-renew + 2FA), rồi đổi nameserver sang Cloudflare. Chị CHẮC CHẮN chuyển hẳn sang Cloudflare Registrar.
-  Lịch Google của chị: 11/02/2027 "Chuyển tên miền… sang Cloudflare"; 12/11/2027 "Hạn chót…" (hết hạn 12/12/2027).
-  (Giả định mua 12/12/2026; mua ngày khác thì dời hai lịch.)
+  Lịch Google của chị: 11/02/2027 "Chuyển tên miền… sang Cloudflare"; 12/11/2027 "Hạn chót…" (hết hạn 11/12/2027).
+  RDAP: đăng ký 2026-12-12T03:59Z (= 11/12 tối giờ Texas), hết hạn 2027-12-12T03:59Z (Hostinger ghi 2027-12-11),
+  trạng thái clientTransferProhibited, nameserver vẫn là aurora/nebula.dns-parking.com (của Hostinger).
+  Chị đã xác minh email, bật 2FA Hostinger, bật Auto-renew; Privacy protection bật; Domain Shield không mua.
+  Connector Cloudflare: đăng nhập cũ bị từ chối 12/12 → chị phải đăng nhập lại trong claude.ai Connectors.
 - Script cài đặt của môi trường (`npm install -g deno || true`) chưa được thử trên máy mới.
 - Mạng của môi trường là danh sách giới hạn (20 host); thiếu host nào thì đề nghị thêm bằng update_environment.
 

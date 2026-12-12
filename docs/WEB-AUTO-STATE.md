@@ -174,3 +174,15 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
 - trig_018aryJjVv3DESTfr5jiVYog một lần 19/12 06:45 · trig_01RFVy2sQdW3GmtEfVZhJHu9 một lần 26/12 06:45
 - trig_01LWkQan85V8dUWaxCFVpeDh một lần 02/01/2027 06:45
 - Lượt tự động: Supabase chỉ đọc, không đưa gì lên, không đụng main. Chị nhắn "tạm dừng lịch đêm" để dừng.
+
+## 12/12 ảnh nhiều tấm + nút lựa chọn (xem thử, chưa lên web thật)
+- purrlight-web `claude/cart-checkout` (d83d735, a2a0108): 30 món có 2–6 ảnh phụ (107 ảnh Etsy, vuông 800px, nền mờ, không cắt),
+  danh sách `gallery` trong `js/products.js`, dải ảnh nhỏ vẽ bởi `js/main.js`. Ô thả xuống của lựa chọn → nút radio trong
+  `js/cart.js` (≤4 lựa chọn: hàng ngang; 5–11: lưới 2 cột; hết hàng: mờ + "sold out"). CSS trong `css/cart.css`.
+- Đã thử trên địa chỉ xem thử (máy tính và điện thoại 390px): ảnh đổi khi bấm, chọn nút cập nhật giá, phím mũi tên chọn tiếp,
+  0 lỗi console, không tràn ngang. 4 món đã thử: knitted-woodland-garden (11 lựa chọn), white-cat, christening-gown-set, beret-bear.
+- Chị OK ảnh có em bé (12/12): christening-gown-set (5 ảnh em bé) và knitted-giraffe (em bé ôm hươu) đã thêm. Ảnh có mặt người lớn,
+  ảnh quảng cáo/chữ "Free…", ảnh giống ảnh dựng AI vẫn loại. Không thêm: calico (bé cắn thú bông), dragon-pattern, white-cat,
+  british-shorthair (không có ảnh phù hợp) → các món này vẫn 1 ảnh.
+- Chữ mới cho khách: mục G6 trong CHU-CHO-DUYET.md (chữ cho người đọc màn hình).
+

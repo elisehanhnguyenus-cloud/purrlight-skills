@@ -69,6 +69,12 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
 4. Áp `server/supabase/migrations/20261129000100_shop_etsy_catalog_job.sql` (lịch kéo Etsy phút 15 và 45).
 5. Secrets: SHOP_RATE_SALT (tự sinh, không in), SHOP_ORIGINS / SHOP_TEST_ORIGINS (chờ tên miền); khóa Stripe do CHỊ tự
    dán trong Supabase Dashboard → Edge Functions → Secrets (không qua chat). Rồi README "Deploy" bước 6–9.
+- 12/12 (cuối phiên): chị ĐÃ lưu mã Supabase (Network secret, host api.supabase.com). Bước 1 đã thử: trả 200, thấy dự án.
+  Mã dùng được ngay cả trong phiên cũ. `deno check` 4 hàm qua (chạy từ bản sao ngoài `server/`, vì `server/package.json`
+  làm deno đòi node_modules). CLI supabase 3.6.0 đòi `--yes` cho việc ghi (đặt secret, deploy) và yêu cầu hỏi chị trước:
+  deploy + SHOP_RATE_SALT CHƯA chạy, chờ chị bấm cho phép. Secrets hiện có: ETSY_API_KEYSTRING, ETSY_SHARED_SECRET,
+  SQUARE_ACCESS_TOKEN (+ các biến SUPABASE_*). Không có CRON_SECRET: etsy-catalog dùng hàm vault `vietdelight_cron_secret_ok`.
+  etsy-catalog đang chạy là bản 4; muốn quay lại thì lấy thân hàm qua `GET /v1/projects/<ref>/functions/etsy-catalog/body` TRƯỚC khi deploy.
 - Script cài đặt của môi trường (`npm install -g deno || true`) chưa được thử trên máy mới.
 - Mạng của môi trường là danh sách giới hạn (20 host); thiếu host nào thì đề nghị thêm bằng update_environment.
 

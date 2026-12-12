@@ -80,6 +80,12 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
   shop-webhook 503 closed, shop-checkout từ chối, etsy-catalog không có secret → 403. etsy-sync / etsy-connect /
   square-sync giữ nguyên mã băm (số bản tăng 1 chỉ vì đặt secret).
 - 12/12 02:13Z: ĐÃ áp migration `shop_etsy_catalog_job` (hai job `shop-etsy-catalog-15`, `-45`). Xem `vietdelight.sync_log`.
+- 12/12 02:15Z: lượt kéo Etsy đầu tiên theo lịch CHẠY TỐT: listings=35 saved=35; shop sync OK new=0 off=0 qty_changed=9
+  to_review=0; `sync_source_at` mới; mode vẫn closed; 150 lựa chọn, 11 ẩn. 4 listing Etsy chưa có món trên web:
+  4586213623 (Saint Doll + Rosary Gift Box), 4623608345 (Photo Ornament Wreath), 4629264650 (Teddy Bear Keychain, MỚI),
+  4441155057 ("International shipping service", không phải món bán). Hỏi chị có đưa 3 món lên web không.
+- CÒN LẠI: (a) quy tắc giá web cho từng lựa chọn (chờ chị) → sửa SQL thu theo giá web; (b) tên miền → SHOP_ORIGINS /
+  SHOP_TEST_ORIGINS; (c) chị dán khóa thử Stripe + webhook secret trong Supabase; (d) README Deploy bước 6–9.
 - Script cài đặt của môi trường (`npm install -g deno || true`) chưa được thử trên máy mới.
 - Mạng của môi trường là danh sách giới hạn (20 host); thiếu host nào thì đề nghị thêm bằng update_environment.
 

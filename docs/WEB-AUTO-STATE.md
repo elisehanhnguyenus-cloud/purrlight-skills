@@ -1,6 +1,6 @@
 # Sổ bàn giao giữa các lượt tự động của website (viết lại mỗi lượt, dưới 80 dòng)
 
-TẠM DỪNG 29/11 theo lời chị: cả 6 lịch tự động đã tắt (không xóa), không việc nền nào chạy. Cập nhật: 11/12/2026 (chị bảo "làm tiếp shop": vòng sửa 2 xong và đã ghép; lịch vẫn tắt). Kế hoạch: `docs/LAUNCH-PLAN-2026-11-27.md`. Chữ chờ duyệt:
+TẠM DỪNG 29/11 theo lời chị: cả 6 lịch tự động đã tắt (không xóa), không việc nền nào chạy. Cập nhật: 12/12/2026 (chị bảo làm phần sau: schema shop ĐÃ lên Supabase, shop đóng; lịch vẫn tắt). Kế hoạch: `docs/LAUNCH-PLAN-2026-11-27.md`. Chữ chờ duyệt:
 `docs/CHU-CHO-DUYET.md`.
 
 ## Nhánh đang làm (nhánh @ commit đã push)
@@ -15,7 +15,7 @@ TẠM DỪNG 29/11 theo lời chị: cả 6 lịch tự động đã tắt (khô
 |---|---|
 | Giao kèo shop v1.1 | xong 28/11 |
 | Kéo dữ liệu món từ Etsy (etsy-catalog, vietdelight.listing_details) | xong, đang chạy trên Supabase từ 28/11 |
-| Máy chủ shop (schema shop + 3 hàm) | vòng sửa 2 xong 11/12, người soát độc lập đã đọc lại; CHƯA đưa lên Supabase |
+| Máy chủ shop (schema shop + 3 hàm) | vòng sửa 2 xong 11/12, đã soát độc lập. 12/12: schema `shop` + 23 hàm ĐÃ lên Supabase (mode closed), đã nạp 31 món, đồng bộ lần đầu: 150 lựa chọn, 11 ẩn. 3 hàm shop-* và etsy-catalog mới CHƯA deploy |
 | Giỏ hàng trên web | vòng sửa 2 xong 11/12 và đã có người soát độc lập đọc lại. Bộ thử trình duyệt cũ 165 điểm MẤT (máy mới); chỉ còn bộ nhỏ r2.js cho chỗ vừa sửa. Chưa thử giao diện trang món sau lần đọc lại số liệu |
 | Ghép cart-front + cart-server vào claude/cart-checkout | xong 28/11 (8fb20cc); test máy chủ 81 + 78, giỏ hàng 129/129 |
 | Lịch chạy shop_sync_from_etsy, đồng bộ Etsy dày hơn | chưa làm; đổi lịch database là việc của lượt có chị |
@@ -46,6 +46,21 @@ TẠM DỪNG 29/11 theo lời chị: cả 6 lịch tự động đã tắt (khô
 - 12 món vào giỏ được: giá trên web thấp hơn Etsy (đa số lệch $2), chờ chị quyết (28/11). Web khóa tới 25/12.
 - Etsy ghi tồn 1–3: Woodland và cừu mỗi loại 1; hươu, ngựa mỗi màu 1; vịt 2; elf mỗi kiểu 2; túi ruy băng 3.
 - Listing 4441155057 là phí ship quốc tế, không phải món.
+
+## Supabase 12/12 (bước 1, 3, 4, 5 của server/README "Deploy")
+- Schema lên qua 6 migration tên shop_1_tables … shop_5_admin_functions (+ shop_3b_lock_functions), là file
+  20261128_shop.sql bỏ dòng chú thích (bản bỏ chú thích qua 101/101 bài thử). Đối chiếu: mã md5 gộp của 23 hàm, cột,
+  ràng buộc, index, RLS, danh sách ẩn trên Supabase = bản local (59a3b332…). Danh sách món: md5 khớp (a483faa9…).
+- Dữ liệu Etsy trong listing_details là của 28/11 (etsy-catalog không có lịch chạy), nên shop tự đóng (quá 3 giờ).
+- `vietdelight_token_get()` trả refresh_token, expires_at, updated_at, KHÔNG có access_token: code dùng lại token chưa
+  có tác dụng (vẫn đổi token mỗi lần, như cũ, an toàn). Muốn dùng lại thật thì hàm đó phải trả thêm access_token.
+- Deno đã cài được (npm i -g deno): `deno check` 4 hàm qua.
+- CHƯA làm: deploy shop-catalog/shop-checkout/shop-webhook + etsy-catalog mới, migration lịch 30 phút, secrets, Stripe.
+  Deploy hàm phải đúng từng byte: cần mã truy cập Supabase qua khung nhập an toàn (request_credential, host
+  api.supabase.com) rồi dùng `supabase functions deploy --use-api`; không gõ lại 130KB code qua công cụ chat.
+- 12 món giá web khác Etsy (số 28/11): christening 89→91, maine-coon 55→57, linen-pocket 22→26, anne-shirley 35→37,
+  ginger-tabby 55→57, rosary 25→27, woodland 16→18, cat-pouch 28→30, corduroy-bag 55→57, elf 45→47, calico 55→57,
+  tuxedo 55→57. (Dashwood 40.99 khớp; số 7 là lựa chọn "Tipping" đã ẩn.)
 
 ## Còn lại sau vòng sửa 2 (đã biết, chưa sửa)
 - Máy chủ: chưa kiểm kiểu dữ liệu Deno (máy không có deno). Hàm `vietdelight_token_get` không nằm trong kho: trước khi

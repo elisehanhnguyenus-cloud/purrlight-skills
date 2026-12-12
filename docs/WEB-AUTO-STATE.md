@@ -115,6 +115,24 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
   `node tools/build-public.js --catalog-url …` (ra public/ ở gốc repo) qua: 199 file, 15 MB, 28 giá khớp.
   Kế hoạch: chỉ đưa bản xem thử (--branch, địa chỉ *.pages.dev); KHÔNG đưa bản production, KHÔNG nối tên miền trước
   "chạy" (DEPLOY-HOLD).
+- 12/12 05:40Z — ĐỔI CÁCH: web chạy trên Cloudflare **Workers Builds** nối GitHub (không dùng Pages, không wrangler tay).
+  Lý do: proxy gắn mã Cloudflare vào MỌI đường dẫn api.cloudflare.com (kể cả khi có path prefix? chưa đặt được: ô
+  "Prefix" trong khung Replace secret là chữ trước mã, phải là `Bearer`; 3 lần đầu hỏng vì em chỉ nhầm ô) → đè "vé"
+  JWT tải file của Pages/Workers (lỗi 8000013). Mã giờ hoạt động (Bearer, Pages Write) nhưng không dùng để deploy.
+  * Worker `studiopurrlight`, repo purrlight-web (app GitHub chỉ được đọc repo này). Production branch = `main`
+    (main cũ không có build-public.js → build hỏng, không có gì lên: ĐÚNG ý, main chỉ deploy khi chị nói "chạy").
+    Nhánh khác → preview build (`npx wrangler preview`). Build command:
+    `node tools/build-public.js --catalog-url https://ftjmdqjbxqpcrlgxwkqs.supabase.co/functions/v1/shop-catalog`.
+  * `wrangler.jsonc` ở gốc purrlight-web (commit 533fcb4 + 231ba45): assets ./public, 404-page, workers_dev,
+    preview_urls, `"previews": {}` (thiếu khối này thì wrangler preview báo lỗi).
+  * Bản xem thử: https://claude-cart-checkout-studiopurrlight.purrlightstudiollc.workers.dev (Domains → Preview bật,
+    Production TẮT). Đã kiểm bằng trình duyệt: 5 trang 200, CSP có, 404 đúng, 0 lỗi console, 34 giá trên trang Shop.
+    Host này đã thêm vào allowlist môi trường. Xem trạng thái build: `gh api repos/…/commits/<sha>/check-runs`
+    (log chi tiết chỉ có trong dashboard; mã không có quyền Workers).
+  * Dự án Pages trống `studiopurrlight` (Direct Upload) đã XÓA để lấy tên.
+  * Supabase secrets đã đặt: SHOP_TEST_ORIGINS = địa chỉ xem thử ở trên; SHOP_ORIGINS =
+    https://studiopurrlight.com,https://www.studiopurrlight.com. Shop vẫn "closed".
+  * Còn lại: Stripe chế độ thử (chị tự dán khóa rk_test_ và whsec_ vào Supabase secrets), webhook test, rồi mode "test".
 - Script cài đặt của môi trường (`npm install -g deno || true`) chưa được thử trên máy mới.
 - Mạng của môi trường là danh sách giới hạn (20 host); thiếu host nào thì đề nghị thêm bằng update_environment.
 

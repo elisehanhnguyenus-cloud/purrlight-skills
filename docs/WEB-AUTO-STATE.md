@@ -56,6 +56,22 @@ TẠM DỪNG 29/11 theo lời chị: cả 6 lịch tự động đã tắt (khô
   purrlightstudio.com ĐANG đăng ký ở Hostinger (06/03/2026 → 06/03/2027); studiopurrlight.com, purrlight.studio,
   purrlight.co, purrlightshop.com, shoppurrlight.com có vẻ còn trống; purrlight.com đã có chủ.
 
+## VIỆC KẾ TIẾP cho phiên mới (môi trường "Purrlight web", env_01MiVFh3kYiCA8XsagoctQn8)
+Phiên 12/12 quá dài nên khung nhập mã (request_credential) không lưu được. Chị tự thêm mã Supabase trong cài đặt môi
+trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authorization: Bearer). Phiên mới làm theo thứ tự:
+1. Thử mã: gọi `GET https://api.supabase.com/v1/projects` với header Authorization Bearer là MÃ GIẢ đúng dạng (chữ "sbp" + gạch dưới + 40 số 0)
+   (proxy thay mã giả bằng mã thật; không bao giờ in mã). Bị từ chối thì hỏi chị, không tìm đường khác.
+2. ĐỔI GIÁ TRƯỚC (chị quyết 12/12: web có giá riêng, thấp hơn Etsy): máy chủ đang lấy `variants.price_cents` = giá Etsy.
+   Chờ chị trả lời quy tắc cho từng lựa chọn rồi mới sửa SQL (shop_catalog, shop_reserve) + bài thử + soát độc lập.
+3. Deploy 4 hàm từ `purrlight-web` nhánh `claude/cart-checkout`, thư mục `server/` (config.toml giữ verify_jwt=false):
+   `SUPABASE_ACCESS_TOKEN=sbp_<40 số 0> npx supabase functions deploy shop-catalog shop-checkout shop-webhook etsy-catalog --project-ref ftjmdqjbxqpcrlgxwkqs --use-api`
+   Trước đó `deno check` 4 file index.ts (DENO_NO_PACKAGE_JSON=1). Sau đó gọi shop-catalog: phải trả `open:false`.
+4. Áp `server/supabase/migrations/20261129000100_shop_etsy_catalog_job.sql` (lịch kéo Etsy phút 15 và 45).
+5. Secrets: SHOP_RATE_SALT (tự sinh, không in), SHOP_ORIGINS / SHOP_TEST_ORIGINS (chờ tên miền); khóa Stripe do CHỊ tự
+   dán trong Supabase Dashboard → Edge Functions → Secrets (không qua chat). Rồi README "Deploy" bước 6–9.
+- Script cài đặt của môi trường (`npm install -g deno || true`) chưa được thử trên máy mới.
+- Mạng của môi trường là danh sách giới hạn (20 host); thiếu host nào thì đề nghị thêm bằng update_environment.
+
 ## Supabase 12/12 (bước 1, 3, 4, 5 của server/README "Deploy")
 - Schema lên qua 6 migration tên shop_1_tables … shop_5_admin_functions (+ shop_3b_lock_functions), là file
   20261128_shop.sql bỏ dòng chú thích (bản bỏ chú thích qua 101/101 bài thử). Đối chiếu: mã md5 gộp của 23 hàm, cột,

@@ -211,3 +211,16 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
   `docs/ADMIN-SPIKE-0A-HUONG-DAN.md`, commit 62485de, `admin/` trong purrlight-web (chưa bao giờ đưa lên), và mục "Dashboard của chị" trong LAUNCH-PLAN-2026-11-27.md
   (tiền/đơn = Stripe Dashboard; tồn kho, ẩn/hiện, banner = trang quản lý riêng, đăng nhập bằng email của chị, có Cloudflare Access chắn trước; hẹn tuần 05–11/12, chưa làm).
   Chị đã duyệt làm (12/12). Việc đầu tiên: kiểm `auth.users` và cấu hình Auth của Supabase trước khi chọn cách đăng nhập (không làm hỏng ứng dụng khác dùng chung dự án).
+- 12–13/12 TRANG QUẢN LÝ (đã code + thử, CHƯA đưa lên Supabase; purrlight-web `claude/cart-checkout`, các commit "Management page, part 1–3" và "contract section"):
+  `/manage/` (manage/index.html, manage.js, manage.css; noindex, no-store, không link từ web) + Edge Function `shop-admin` (`_shared/admin.ts`, `runtime.ts: adminDepsFromEnv`)
+  + migration `20261213000100_shop_admin.sql` (cột `orders.fulfillment` new/making/shipped, `shop_admin_orders/products/summary`, `shop_order_fulfillment_set`; chỉ service_role gọi được).
+  Đăng nhập qua chính hàm đó (send_code / verify_code / refresh): mã 6 số gửi email, chỉ tới địa chỉ trong secret `SHOP_ADMIN_EMAILS`; trang không giữ khóa Supabase nào.
+  Auth của dự án trước khi làm: 0 user, 0 session (không ứng dụng nào khác dùng Supabase Auth), signup đang MỞ, site_url localhost, chưa có SMTP riêng (mặc định: 2 email/giờ, chỉ gửi tới thành viên tổ chức Supabase).
+  Kiểm: `npm test` 124/124, `npm run test:sql` 122/122, build + check-site OK, trình duyệt (điện thoại 390 + máy tính) với câu trả lời giả: đăng nhập, 3 tab, đổi chế độ, trạng thái đơn, ẩn/hiện lựa chọn, bán/không bán, 0 lỗi, không tràn ngang.
+  Đang chờ: soát độc lập (sub-agent) → sửa → mới ĐƯA LÊN. Khi đưa lên (có chị ở đó, mỗi bước một lần):
+    1. apply_migration `20261213000100_shop_admin.sql`; 2. secret `SHOP_ADMIN_EMAILS` = email chị chọn (phải là thành viên tổ chức Supabase vì SMTP mặc định);
+    3. Auth config (Management API PATCH /config/auth): `disable_signup: true`, mẫu thư magic_link có `{{ .Token }}` (+ tiêu đề), `site_url` = địa chỉ xem thử;
+    4. deploy `shop-admin` với verify_jwt=false (file `_shared/*.ts` đi cùng); 5. thử đăng nhập thật trên `…workers.dev/manage/` cùng chị.
+  Chưa làm (v2): ghi nhận "đã sửa số trên Etsy" (shop_pending_written), lưu bang giao hàng cho ngưỡng thuế, thông báo khi có đơn, Cloudflare Access chắn thêm trước /manage.
+  Sai sót đã sửa: commit nhầm `server/supabase/.temp/` (chỉ tên dự án/tổ chức, không có khóa) → đã gỡ khỏi git và thêm vào .gitignore (còn trong lịch sử nhánh).
+

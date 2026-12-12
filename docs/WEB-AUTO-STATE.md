@@ -224,3 +224,10 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
   Chưa làm (v2): ghi nhận "đã sửa số trên Etsy" (shop_pending_written), lưu bang giao hàng cho ngưỡng thuế, thông báo khi có đơn, Cloudflare Access chắn thêm trước /manage.
   Sai sót đã sửa: commit nhầm `server/supabase/.temp/` (chỉ tên dự án/tổ chức, không có khóa) → đã gỡ khỏi git và thêm vào .gitignore (còn trong lịch sử nhánh).
 
+## 13/12/2026: trang quản lý, sau vòng người kiểm độc lập
+- Người kiểm độc lập (chỉ đọc) kết luận: người lạ không có đường nào vào. Em sửa 8 điểm: dấu `app_metadata.shop_admin` bắt buộc thêm vào danh sách email; giới hạn chung chỉ tính cho email của chị (người lạ có giỏ riêng); mail mã gửi sau khi trả lời (ai cũng nhận cùng một câu trả lời, cùng tốc độ); đăng xuất cũng hủy phiên ở máy chủ; phiên lưu theo tab (`sessionStorage`); lỗi mạng thoáng qua không đá chị ra; đơn đang chờ làm xếp trước; nhãn lựa chọn trống bị từ chối; robots.txt không nhắc tới `/manage/`.
+- Thử lại: máy chủ 125/125, cơ sở dữ liệu 123/123, trình duyệt (số liệu giả, điện thoại và máy tính): vào được, các nút chạy, tải lại trang vẫn còn phiên, đăng xuất xóa phiên và có gọi `signout`.
+- CHƯA đưa gì lên Supabase: chưa áp migration `20261213000100_shop_admin.sql`, chưa đặt `SHOP_ADMIN_EMAILS`, chưa deploy `shop-admin`, chưa đổi cài đặt Auth. Làm cùng chị khi chị chọn email.
+- Thứ tự deploy và cài đặt Auth bắt buộc: `server/README.md` (phần sau bước 2) và `server/CONTRACT.md` mục "Management page" điểm 3.
+- HẠN CHÓT 31/12/2026: khóa cũ `anon`/`service_role` của Supabase ngừng chạy. `shop-admin` đã đọc được khóa mới; bốn hàm còn lại (`depsFromEnv` trong `_shared/runtime.ts`) vẫn dùng `SUPABASE_SERVICE_ROLE_KEY`, phải đổi và thử lại trước ngày đó.
+- Chờ chị: email đăng nhập trang quản lý (phải là thành viên tổ chức Supabase), "xong thuế", "ok G5", có hạ $2 cho 3 món mới không, có lưu bang giao hàng (`ship_state`) không.

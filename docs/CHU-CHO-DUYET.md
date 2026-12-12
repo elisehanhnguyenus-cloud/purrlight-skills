@@ -4,7 +4,25 @@ Mỗi câu ở đây là bản nháp (tiếng Anh, đúng chữ khách sẽ th�
 bằng cách nhắn số nhóm kèm chữ, ví dụ "G1 ok" hoặc "G2 sửa: …". Dòng nào chị đã duyệt: ghi ngày và chép nguyên văn tin
 của chị, rồi chuyển xuống mục "Đã duyệt".
 
-## G1. Giỏ hàng trên web (28/11/2026, `js/cart.js` mảng `T`, nhánh `claude/cart-front` của purrlight-web)
+## G2. Trang trả tiền của Stripe (28/11/2026, nhánh `claude/cart-server`)
+- Tên dòng hàng: "<tên món trên web> — <nhãn lựa chọn>" (chỉ tên món khi món không có lựa chọn).
+- Phí ship: "US shipping" ($5.99) hoặc "Free US shipping" (từ $55).
+- Ô ghi chú (không bắt buộc, tối đa 255 ký tự): "Personalization".
+
+## G3. Nhãn lựa chọn của từng món
+Bảng duyệt riêng: https://claude.ai/artifact/Sa9hA7gWVE4D5msHwxUJZ2 (dữ liệu: `server/catalog/options-review.json`
+trên nhánh `claude/cart-checkout`). 17 món chỉ cần duyệt nhãn, 11 món cần chị quyết.
+
+## G4. Ba trang chính sách
+Bản nháp từ phiên Etsy-shop: `drafts/privacy-policy.md`, `drafts/terms-of-sale.md`, `drafts/returns-policy.md` trên
+nhánh `claude/cart-checkout`. Ghi chú bàn giao của phiên đó nói chị đã duyệt nội dung trong chat của phiên đó ngày
+28/11; bên này chưa thấy tin của chị, nên vẫn để chờ chị xác nhận khi đưa lên.
+
+## Đã duyệt
+- 27/11/2026: dòng ghi chú cuối trang xác nhận booth (`DESK_CONFIG.recordLine`), chị nhắn "Ok duyệt dòng chữ mới".
+- 12/12/2026: G1 (toàn bộ chữ giỏ hàng dưới đây, kể cả 5 dòng thêm 11/12), chị nhắn "ok G1".
+
+### G1. Giỏ hàng trên web — ĐÃ DUYỆT 12/12/2026, chị nhắn "ok G1" (28/11/2026, `js/cart.js` mảng `T`, nhánh `claude/cart-front` của purrlight-web)
 
 **Trang món**
 - Add to Cart · Options · Choose one · `{label} — {price}` · `— sold out` · Choose an Option
@@ -48,20 +66,3 @@ của chị, rồi chuyển xuống mục "Đã duyệt".
 
 **`order/thanks.html`**: tiêu đề "Thank you — Purrlight Studio" · mô tả "Thank you for your Purrlight Studio order." ·
 "Thank you. Your order is in." · "Look for your receipt in your email." · nút "Keep Browsing", "Home".
-
-## G2. Trang trả tiền của Stripe (28/11/2026, nhánh `claude/cart-server`)
-- Tên dòng hàng: "<tên món trên web> — <nhãn lựa chọn>" (chỉ tên món khi món không có lựa chọn).
-- Phí ship: "US shipping" ($5.99) hoặc "Free US shipping" (từ $55).
-- Ô ghi chú (không bắt buộc, tối đa 255 ký tự): "Personalization".
-
-## G3. Nhãn lựa chọn của từng món
-Bảng duyệt riêng: https://claude.ai/artifact/Sa9hA7gWVE4D5msHwxUJZ2 (dữ liệu: `server/catalog/options-review.json`
-trên nhánh `claude/cart-checkout`). 17 món chỉ cần duyệt nhãn, 11 món cần chị quyết.
-
-## G4. Ba trang chính sách
-Bản nháp từ phiên Etsy-shop: `drafts/privacy-policy.md`, `drafts/terms-of-sale.md`, `drafts/returns-policy.md` trên
-nhánh `claude/cart-checkout`. Ghi chú bàn giao của phiên đó nói chị đã duyệt nội dung trong chat của phiên đó ngày
-28/11; bên này chưa thấy tin của chị, nên vẫn để chờ chị xác nhận khi đưa lên.
-
-## Đã duyệt
-- 27/11/2026: dòng ghi chú cuối trang xác nhận booth (`DESK_CONFIG.recordLine`), chị nhắn "Ok duyệt dòng chữ mới".

@@ -47,6 +47,15 @@ TẠM DỪNG 29/11 theo lời chị: cả 6 lịch tự động đã tắt (khô
 - Etsy ghi tồn 1–3: Woodland và cừu mỗi loại 1; hươu, ngựa mỗi màu 1; vịt 2; elf mỗi kiểu 2; túi ruy băng 3.
 - Listing 4441155057 là phí ship quốc tế, không phải món.
 
+## Chị quyết 12/12 (nguyên văn ý chị)
+- GIÁ: giá web thấp hơn Etsy là CỐ Ý ("do phí sàn của Etsy… khách thấy giá web thấp hơn thì sẽ đặt ở web"). Web có giá
+  riêng; KHÔNG sửa giá web theo Etsy. Máy chủ hiện thu theo giá Etsy → phải đổi sang giá web TRƯỚC khi mở thử Stripe.
+  Còn chờ chị: quy tắc cho từng lựa chọn (trừ đúng khoản chênh của món, hay bảng giá riêng).
+- G1 đã duyệt ("ok G1"). Đã có tài khoản Stripe. Chị đồng ý cấp mã Supabase ("ok mã supabase").
+- Tên miền: chị nói purrlightstudio.com và studiopurrlight.com "đều đã không còn nữa". Tra RDAP 12/12:
+  purrlightstudio.com ĐANG đăng ký ở Hostinger (06/03/2026 → 06/03/2027); studiopurrlight.com, purrlight.studio,
+  purrlight.co, purrlightshop.com, shoppurrlight.com có vẻ còn trống; purrlight.com đã có chủ.
+
 ## Supabase 12/12 (bước 1, 3, 4, 5 của server/README "Deploy")
 - Schema lên qua 6 migration tên shop_1_tables … shop_5_admin_functions (+ shop_3b_lock_functions), là file
   20261128_shop.sql bỏ dòng chú thích (bản bỏ chú thích qua 101/101 bài thử). Đối chiếu: mã md5 gộp của 23 hàm, cột,

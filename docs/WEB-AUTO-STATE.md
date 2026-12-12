@@ -132,7 +132,12 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
   * Dự án Pages trống `studiopurrlight` (Direct Upload) đã XÓA để lấy tên.
   * Supabase secrets đã đặt: SHOP_TEST_ORIGINS = địa chỉ xem thử ở trên; SHOP_ORIGINS =
     https://studiopurrlight.com,https://www.studiopurrlight.com. Shop vẫn "closed".
-  * Còn lại: Stripe chế độ thử (chị tự dán khóa rk_test_ và whsec_ vào Supabase secrets), webhook test, rồi mode "test".
+  * 12/12 Stripe thử: chị tự tạo khóa hạn chế rk_test_ (Checkout Sessions Write, Products Read, Prices Read) và webhook
+    test (đích "inspiring-voyage", 4 sự kiện, địa chỉ shop-webhook) rồi dán STRIPE_SECRET_KEY + STRIPE_WEBHOOK_SECRET vào
+    Supabase. Em đặt mode "test" (shop_settings_set). Kiểm: catalog open=true CHỈ với địa chỉ xem thử (studiopurrlight.com,
+    evil.example, không Origin đều open=false); 1 lần POST shop-checkout (white-cat) ra phiên cs_test_ hợp lệ.
+    Còn: chị trả thử trên địa chỉ xem thử bằng thẻ 4242, em kiểm đơn test trong DB (chỉ cột không phải thông tin khách).
+    Sau thử: đặt mode về "closed" (trừ khi chị muốn để test mở cho riêng địa chỉ xem thử).
 - Script cài đặt của môi trường (`npm install -g deno || true`) chưa được thử trên máy mới.
 - Mạng của môi trường là danh sách giới hạn (20 host); thiếu host nào thì đề nghị thêm bằng update_environment.
 

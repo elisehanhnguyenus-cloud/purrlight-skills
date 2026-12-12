@@ -96,6 +96,9 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
     thêm "Personalize name" của gấu). Chữ chờ chị duyệt: CHU-CHO-DUYET G5.
   * "ok đưa lên" KHÔNG phải lệnh "chạy": web vẫn khóa tới 25/12 (DEPLOY-HOLD); web mới cần tên miền + Cloudflare trước.
   * Nhánh: cart-server 3ae37ed, cart-front 2dc662d, cart-checkout a8c9582 (đã push). Bài thử 97/97 và 113/113.
+- 12/12: chị báo purrlightstudio.com đã có người khác mua (RDAP: đăng ký ở Hostinger 06/03/2026, không phải của chị).
+  Chị chọn studiopurrlight.com (RDAP 12/12: chưa ai đăng ký). Em đề nghị mua thẳng ở Cloudflare Registrar. Khi có:
+  SHOP_ORIGINS = https://studiopurrlight.com,https://www.studiopurrlight.com; dựng Cloudflare Pages từ `public/`.
 - Script cài đặt của môi trường (`npm install -g deno || true`) chưa được thử trên máy mới.
 - Mạng của môi trường là danh sách giới hạn (20 host); thiếu host nào thì đề nghị thêm bằng update_environment.
 

@@ -5,7 +5,7 @@ TẠM DỪNG 29/11 theo lời chị: cả 6 lịch tự động đã tắt (khô
 
 ## Nhánh đang làm (nhánh @ commit đã push)
 - purrlight-skills `claude/purrlight-studio-website-kcsuen` @ xem `git log -1` (kế hoạch, sổ này, web cũ trên github.io)
-- purrlight-web `claude/cart-checkout` @ 29daa96 (15/12: nhóm hàng mới, trang For Business, trang quản lý sửa vòng 3; test: máy chủ 128, cơ sở dữ liệu 123, check-site OK, trình duyệt OK). CHỈ deploy từ nhánh này.
+- purrlight-web `claude/cart-checkout` @ bc42cf0 (15/12: nhóm hàng mới, For Business, trang quản lý sau 3 vòng kiểm; test: máy chủ 144, cơ sở dữ liệu 134, deno 5, check-site OK, trình duyệt OK). CHỈ deploy từ nhánh này.
 - purrlight-web `claude/cart-server` @ 4245bd8 (máy chủ shop, vòng sửa 2)
 - purrlight-web `claude/cart-front` @ 49bf431 (giỏ hàng, build-public.js, _headers, vòng sửa 2)
 - Không đụng: `claude/journal-blog` và PR nháp số 1 (phiên Journal).
@@ -247,5 +247,7 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
 - `server/catalog/web-prices.json` còn 10 khoản trừ giá. `tools/shop-sync-catalog.js` đặt sell=false cho FAIR_ONLY/BUSINESS_ONLY — CHƯA chạy `--sql` lên Supabase (cần chị có mặt): trong lúc đó 2 túi và Americana vẫn bán được trong giỏ của bản xem thử nếu ai gõ đúng mã món.
 - Thử: máy chủ 128/128, cơ sở dữ liệu 123/123, check-site OK; trình duyệt trên bản xem thử (máy tính, màn rộng, điện thoại): 31 món, 8 nút nhóm, trang nhóm đúng, link `?cat=` cũ tự chuyển, trang For Business, không cuộn ngang, 0 lỗi.
 - Chữ mới chờ duyệt: mục G7 trong `docs/CHU-CHO-DUYET.md`.
-- Người kiểm độc lập (workflow wf_225a25ea-cba) đang soát 2439c47, 29daa96 và 15a4b3a.
+- Người kiểm độc lập (wf_225a25ea-cba) rồi sửa + kiểm lại 2 vòng (wf_8d23a7b3-2bf, wf_bf171747-dc4). Web: a2aca01 (link `?cat=` cũ của Storybook/Heritage tự chuyển, mỗi trang chỉ một link "đang ở đây", 3 câu giới thiệu nhóm đúng với món, For Business ghi "For shops and brands", chân trang Custom Orders có For business + Partner program). Máy chủ: bc42cf0.
+- MIGRATION MỚI chưa áp: `20261215000100_shop_off_web.sql` (cột `off_web`, `shop.sells` 5 tham số; món chỉ bán hội chợ/doanh nghiệp không bao giờ bán trên web dù công tắc tay). Thứ tự deploy: 20261213 shop_admin → 20261215 off_web → chạy lại `node tools/shop-sync-catalog.js --sql` (phải thấy off_web 3) → deploy các hàm. Trước khi áp 20261215, chạy trên Supabase: `select oid::regprocedure from pg_proc where prosrc ~ 'sells\('` để chắc không còn hàm nào gọi sells 4 tham số. Người kiểm đã so 5 hàm thay thế với bản đang chạy thật (pg_get_functiondef): chỉ khác cờ off_web.
+- Trang quản lý: mã 8 số (máy chủ từ chối mã khác 8 số, nên Auth PHẢI đặt `mailer_otp_length = 8`, `mailer_otp_exp = 600`); mỗi email chỉ gửi 1 mã mỗi 10 phút (gửi lỗi thì 60 giây sau gửi lại được); mỗi email 5 lần thử mỗi 5 phút, 200 mỗi giờ; thử mà Auth không trả lời thì được trả lại lượt; người lạ không biết email chủ thì không chặn được ai. Còn lại (đã ghi README "Known limits"): ai biết email chủ có thể giữ trang ở "Máy chủ đang bận" với khoảng 6 máy; khi riêng /verify của Auth lỗi, mỗi phút có thể lộ một lần email nào là chủ.
 

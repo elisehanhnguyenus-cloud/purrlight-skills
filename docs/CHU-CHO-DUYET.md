@@ -50,6 +50,36 @@ Chữ mới chỉ là chữ đọc cho người dùng đọc màn hình (khách 
 - Ảnh lớn sau khi chọn ảnh nhỏ: "<tên món> — photo 3"
 Nút lựa chọn dùng lại chữ cũ ("Options", "sold out", "Only N left"), không có chữ mới.
 
+## G7. Nhóm hàng mới và trang For Business (15/12/2026, `js/products.js` CATEGORIES và `business.html`, nhánh `claude/cart-checkout` của purrlight-web)
+Xem trên bản xem thử: trang Shop, từng trang nhóm (bấm ô nhóm ở trang chủ), và trang For Business (menu trên cùng).
+
+**Tên nhóm và câu giới thiệu** (câu này cũng là mô tả Google hiện dưới tên trang):
+- Merlin's World & His Friends: "Crochet cats made by hand in small batches: Maine Coon, Siamese, Calico, Ginger Tabby, British Shorthair and White. Merlin's friends."
+- Storybook & Heritage: "Hand-crocheted dolls from classic stories and American history: Elizabeth & Darcy, Elinor & Edward, George Washington and a Christmas elf."
+- Faith & Milestones: "Keepsakes for christenings and days of faith: a lace and satin christening gown set, a decade rosary charm, Saint Joan of Arc and a saint gift box."
+- Little Things: "Small pieces made by hand to carry along: a linen pocket doll and a beret bear, each made to clip onto a bag."
+- Custom & Personalized: "Made from your photos: your pet in crochet, a cat that looks like yours, a bride and groom, an angel portrait doll, your soccer player and a photo ornament."
+- Feelings & Calm: "Knitted and crocheted companions for quiet moments: a large horse and giraffe, a sheep, a daisy duck, feelings faces and garden friends."
+- Patterns & Printables: "A crochet pattern to make your own: the Sleeping Dragon, a downloadable PDF for a 120 cm dragon in super bulky chenille."
+
+**Menu:** menu trên cùng ghi "Storybook" (đi tới Storybook & Heritage) và thêm "For Business"; "Partners" chỉ còn ở chân trang
+(menu không đủ chỗ ở màn hình máy tính nhỏ). Chân trang thêm "For business".
+
+**Trang For Business** (`business.html`):
+- Tiêu đề: "For shops, brands and events"
+- Mở đầu: "We make crochet and linen pieces by hand, in small batches. Businesses can ask us for two things: a crocheted mascot of their brand, and keepsakes for their gift shop."
+- Phần Mascot Brand: "Your mascot, crocheted by hand". Ba ô:
+  - "Your character": "Send us your logo, your character or a sketch of it: a drawing or a photo is enough."
+  - "Size and number": "Tell us the size you have in mind, how many pieces you need, and the date you need them by."
+  - "Our answer": "We reply by email with what is possible and a price. Nothing is made before you say yes."
+  - Nút: "Ask About a Mascot" (mở email tới purrlightstudiollc@gmail.com)
+- Phần gift shop: "Keepsakes for your shelves", ảnh Americana charm, tên "Americana Linen Doll Bag Charm", câu mô tả lấy từ listing,
+  rồi: "For gift shops and souvenir stores, by inquiry: write to us with the number of pieces you would like, and we reply with a price."
+  Nút: "Ask for a Price".
+- Mô tả Google: "Crochet brand mascots made by hand, and handmade keepsakes for gift shops and souvenir stores. Purrlight Studio: designed in Pearland, Texas, made by hand in Vietnam."
+
+Câu "Nothing is made before you say yes" là cách làm em đề nghị; chị sửa nếu chị làm khác.
+
 ## Đã duyệt
 - 27/11/2026: dòng ghi chú cuối trang xác nhận booth (`DESK_CONFIG.recordLine`), chị nhắn "Ok duyệt dòng chữ mới".
 - 12/12/2026: G1 (toàn bộ chữ giỏ hàng dưới đây, kể cả 5 dòng thêm 11/12), chị nhắn "ok G1".

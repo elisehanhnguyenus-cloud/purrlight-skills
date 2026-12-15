@@ -5,7 +5,7 @@ TẠM DỪNG 29/11 theo lời chị: cả 6 lịch tự động đã tắt (khô
 
 ## Nhánh đang làm (nhánh @ commit đã push)
 - purrlight-skills `claude/purrlight-studio-website-kcsuen` @ xem `git log -1` (kế hoạch, sổ này, web cũ trên github.io)
-- purrlight-web `claude/cart-checkout` @ 7a3aee4 (đã ghép máy chủ + giỏ hàng sau vòng sửa 2; test: máy chủ 93, cơ sở dữ liệu 101, check-site OK, trình duyệt r2 OK)
+- purrlight-web `claude/cart-checkout` @ 29daa96 (15/12: nhóm hàng mới, trang For Business, trang quản lý sửa vòng 3; test: máy chủ 128, cơ sở dữ liệu 123, check-site OK, trình duyệt OK). CHỈ deploy từ nhánh này.
 - purrlight-web `claude/cart-server` @ 4245bd8 (máy chủ shop, vòng sửa 2)
 - purrlight-web `claude/cart-front` @ 49bf431 (giỏ hàng, build-public.js, _headers, vòng sửa 2)
 - Không đụng: `claude/journal-blog` và PR nháp số 1 (phiên Journal).
@@ -240,3 +240,12 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
 - KHÓA SUPABASE: tài liệu Supabase hiện ghi "early 2027" (không có ngày), thông báo cũ ghi "late 2026". Cả 7 hàm đang chạy (shop-catalog/checkout/webhook, etsy-catalog, etsy-connect, etsy-sync, square-sync) dùng SUPABASE_SERVICE_ROLE_KEY. Lịch cron chỉ gửi x-cron-secret, trang web không gửi khóa: không cần sửa. Mã đang chạy của etsy-connect/etsy-sync/square-sync đã tải về kho (commit c27f0af, nguyên văn), rồi sửa đọc SUPABASE_SECRET_KEYS trước (9e08b6a). config.toml thêm verify_jwt=false cho 3 hàm đó. deno check 8 hàm OK, test Deno 3/3.
 - CHỈ deploy từ nhánh claude/cart-checkout (cart-server/cart-front còn code khóa cũ).
 - Còn lại (làm cùng chị): deploy trang quản lý (migration, SHOP_ADMIN_EMAILS, cài đặt Auth, hàm shop-admin, đăng nhập thử); redeploy 7 hàm khi khóa cũ còn bật, kiểm tra; rồi tắt khóa cũ lúc vắng khách (bật lại được).
+
+## 15/12/2026 (chiều): nhóm hàng theo ý chị, trang For Business, SEO
+- Chị chốt: gộp Storybook + Heritage thành "Storybook & Heritage"; nhóm mới "Custom & Personalized" (6 món làm theo ảnh/tên); "Mascot Brand" là trang giới thiệu + hỏi giá; Americana Doll Bag Charm chỉ cho doanh nghiệp (hỏi giá); túi mèo chần bông và túi corduroy bỏ khỏi web (chỉ bán hội chợ). Thứ tự ưu tiên: Merlin, Storybook & Heritage, Faith, Little Things, rồi các nhóm khác.
+- Code (purrlight-web 2439c47, 29daa96): `js/products.js` có `FAIR_ONLY`, `BUSINESS_ONLY`, `WEB_PRODUCTS` (31 món); 7 nhóm có `slug` + `blurb`. `tools/build-seo.js` dựng `collection-<slug>.html` (title, mô tả, canonical, JSON-LD CollectionPage/ItemList/Breadcrumb, danh sách noscript), sitemap 45 địa chỉ, llms.txt theo thứ tự nhóm. Trang mới `business.html` (#mascot, #gift-shops, nút mailto). Menu trên: bỏ "Partners" (còn ở chân trang), nhãn ngắn "Storybook" để vừa 1200 px.
+- `server/catalog/web-prices.json` còn 10 khoản trừ giá. `tools/shop-sync-catalog.js` đặt sell=false cho FAIR_ONLY/BUSINESS_ONLY — CHƯA chạy `--sql` lên Supabase (cần chị có mặt): trong lúc đó 2 túi và Americana vẫn bán được trong giỏ của bản xem thử nếu ai gõ đúng mã món.
+- Thử: máy chủ 128/128, cơ sở dữ liệu 123/123, check-site OK; trình duyệt trên bản xem thử (máy tính, màn rộng, điện thoại): 31 món, 8 nút nhóm, trang nhóm đúng, link `?cat=` cũ tự chuyển, trang For Business, không cuộn ngang, 0 lỗi.
+- Chữ mới chờ duyệt: mục G7 trong `docs/CHU-CHO-DUYET.md`.
+- Người kiểm độc lập (workflow wf_225a25ea-cba) đang soát 2439c47, 29daa96 và 15a4b3a.
+

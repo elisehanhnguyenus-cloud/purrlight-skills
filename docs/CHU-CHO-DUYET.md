@@ -18,7 +18,7 @@ Bản nháp từ phiên Etsy-shop: `drafts/privacy-policy.md`, `drafts/terms-of-
 nhánh `claude/cart-checkout`. Ghi chú bàn giao của phiên đó nói chị đã duyệt nội dung trong chat của phiên đó ngày
 28/11; bên này chưa thấy tin của chị, nên vẫn để chờ chị xác nhận khi đưa lên.
 
-## G5. Ba món mới từ Etsy (12/12/2026, `js/products.js`, nhánh `claude/cart-front` của purrlight-web)
+## G5. ĐÃ DUYỆT 15/12/2026 — Ba món mới từ Etsy (12/12/2026, `js/products.js`, nhánh `claude/cart-front` của purrlight-web)
 Chị nhắn "ok đưa lên" cho 3 món. Chữ dưới đây em viết từ listing Etsy, chỉ lấy điều đã chắc; các chỗ Etsy còn ghi
 "[FILL]" / "[CONFIRM]" (chất liệu búp bê thánh, móc khóa và nam châm của vòng ảnh) em bỏ ra. Ảnh: ảnh Etsy của chị,
 cắt vuông (vòng ảnh dùng ảnh 5 vòng trên bàn gỗ, không dùng ảnh có mặt em bé).
@@ -53,7 +53,8 @@ Nút lựa chọn dùng lại chữ cũ ("Options", "sold out", "Only N left"), 
 ## Đã duyệt
 - 27/11/2026: dòng ghi chú cuối trang xác nhận booth (`DESK_CONFIG.recordLine`), chị nhắn "Ok duyệt dòng chữ mới".
 - 12/12/2026: G1 (toàn bộ chữ giỏ hàng dưới đây, kể cả 5 dòng thêm 11/12), chị nhắn "ok G1".
-- 12/12/2026: G6 (chữ cho người đọc màn hình của dải ảnh trang món), chị nhắn "ok G6". Chị chưa nhắn "ok G5" (3 món mới).
+- 12/12/2026: G6 (chữ cho người đọc màn hình của dải ảnh trang món), chị nhắn "ok G6".
+- 15/12/2026: G5 (3 món mới: Saint & Rosary Gift Box, Beret Bear Bag Charm, Wreath Photo Ornament), chị nhắn "ok đưa lên vẫn để giá như cũ": duyệt chữ, giữ giá bằng Etsy (không hạ $2).
 
 ### G1. Giỏ hàng trên web — ĐÃ DUYỆT 12/12/2026, chị nhắn "ok G1" (28/11/2026, `js/cart.js` mảng `T`, nhánh `claude/cart-front` của purrlight-web)
 

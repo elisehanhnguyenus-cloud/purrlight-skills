@@ -5,7 +5,8 @@ TẠM DỪNG 29/11 theo lời chị: cả 6 lịch tự động đã tắt (khô
 
 ## Nhánh đang làm (nhánh @ commit đã push)
 - purrlight-skills `claude/purrlight-studio-website-kcsuen` @ xem `git log -1` (kế hoạch, sổ này, web cũ trên github.io)
-- purrlight-web `claude/cart-checkout` @ 45d3c56 (15/12: nhóm hàng mới, For Business, trang quản lý sau 3 vòng kiểm + quyền Nhân viên; test: máy chủ 154, cơ sở dữ liệu 134, deno 6, check-site OK). CHỈ deploy từ nhánh này.
+- purrlight-web `claude/cart-checkout` @ xem `git log -1` (16/12: email báo đơn có ảnh, câu giao hàng G8, phần "Why we stitch by hand" G9 nháp, trang quản lý kiểu Soft UI gộp từ `claude/cart-dashboard`). CHỈ deploy từ nhánh này. Đang chứa chữ G9 CHƯA DUYỆT: gỡ hoặc chờ "ok G9" trước khi đưa lên web thật.
+- purrlight-web `claude/cart-dashboard` (worktree /home/user/pw-dash): trang quản lý kiểu mới, đã gộp vào cart-checkout; không làm tiếp ở đây.
 - purrlight-web `claude/cart-server` @ 4245bd8 (máy chủ shop, vòng sửa 2)
 - purrlight-web `claude/cart-front` @ 49bf431 (giỏ hàng, build-public.js, _headers, vòng sửa 2)
 - Không đụng: `claude/journal-blog` và PR nháp số 1 (phiên Journal).
@@ -263,3 +264,8 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
 - 16/12 "xong Resend": chị tạo Resend (đăng nhập bằng 2vietdelightgiftshop), tên miền studiopurrlight.com Verified (Resend tự thêm DNS qua Cloudflare). Supabase: Custom SMTP smtp.resend.com:465 user resend, người gửi no-reply@studiopurrlight.com "Purrlight Studio", rate limit email 30/giờ; secret RESEND_API_KEY có (cùng mã). Em đặt mẫu Magic Link chỉ có `{{ .Token }}` (tiêu đề "Mã đăng nhập trang quản lý Purrlight"), mã 8 số 600 giây. ĐÃ deploy `shop-admin` v1 (--no-verify-jwt, --use-api) từ worktree sạch ở 06b6cc4 (thư mục làm việc đang có code email dở). Kiểm: summary không token 401, mã 6 số 400, origin lạ 403, /manage/ trên bản xem thử 200. Secrets: SHOP_ADMIN_EMAILS = elisehanhnguyenus + purrlightstudiollc, SHOP_STAFF_EMAILS = 2vietdelightgiftshop (auth.users = 0 trước khi đặt). Chờ chị đăng nhập thử.
 - Email báo đơn cho khách: chị đồng ý làm. Đang làm (workflow wf_090daebd-157) trong thư mục làm việc purrlight-web, CHƯA commit. Chữ email sẽ thành G8 chờ duyệt.
 
+## 16/12/2026 (chiều): email có ảnh, trang quản lý kiểu mới, phần "Why we stitch by hand"
+- Email báo đơn: shop-webhook v10 có ảnh từng món (assets/img/email/, 160px JPEG), câu giao hàng giống web (G8). Chị đặt đơn thử, "email có ảnh rồi".
+- 15/12 21:56 giờ Texas: shop bị đặt "Đóng" từ /manage/ (chắc bấm nhầm) nên trang món chỉ còn nút Etsy; em đặt lại "Thử". Trang quản lý mới hỏi lại trước MỌI lần đổi chế độ shop.
+- Trang quản lý kiểu Soft UI (chị gửi bộ mẫu DL_SoftUI_Dashboard của drakele.com, không rõ giấy phép: chỉ học kiểu, không chép code/ảnh). Geist (OFL) tự host, biểu tượng Lucide (ISC). 3 vòng kiểm độc lập; bộ thử trình duyệt 285 + 229 điểm qua hết. Ảnh chụp số liệu giả: scratchpad/dash/final/.
+- Phần "Why we stitch by hand" (ý từ trang mytinyworldtoys chị gửi, chữ tự viết, mỗi câu có nguồn trên web): dải mới trên Our Story thay "What we believe", trang chủ thêm link chữ cạnh "Read Our Full Story". Chữ ở G9 trong CHU-CHO-DUYET, chờ chị: (1) dòng nơi làm "USA and Vietnam" hay giữ "Handmade in Vietnam" (và có đổi dải chữ trên cùng + chân trang mọi trang không), (2) giữ hay bỏ dòng chữ ngắn về chất liệu.

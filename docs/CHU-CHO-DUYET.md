@@ -103,6 +103,54 @@ Bản mẫu (đơn giả): `/tmp/claude-0/s/246072367654/scratchpad/orderemail/s
 1. Đoạn "What happens next" nói phần lớn món gửi thẳng từ xưởng Việt Nam, 10–14 ngày. Ghi chú hợp đồng shop (27/11) lại ghi mọi món web có sẵn ở Pearland. Món bán trên web gửi từ đâu, mất mấy ngày?
 2. Chân thư ghi "Handmade in Vietnam". G7 chị đã đổi mô tả Google thành "made by hand in the USA and Vietnam". Đổi chân thư cho giống không?
 
+## G9. Phần "Why we stitch by hand" trên trang Our Story, và một link từ trang chủ (16/12/2026, `about.html` và `index.html`, nhánh `claude/cart-checkout` của purrlight-web)
+Ý từ trang tham khảo chị gửi (phần giải thích "vì sao làm như vậy"): một câu mở đầu với vài chữ ngắn, bốn ý có ảnh, một đoạn
+nói chất liệu với vài chữ ngắn. Chữ là của tụi mình, mỗi câu lấy từ điều web đã ghi; ảnh là ảnh thật của chị.
+Vị trí: trang Our Story, sau "Merlin's World — the storybook", trước "Come say hi". Nó thay đoạn ngắn "What we believe" (ý của đoạn
+đó đã nằm trong phần mới). Trang chủ: thêm một link chữ "Why we stitch by hand" cạnh nút "Read Our Full Story →".
+Ảnh chụp (máy tính và điện thoại): `/tmp/claude-0/s/246072367654/scratchpad/whyhand/fix/shots/` (about-1440-band.png, about-390-band.png,
+index-1440-story.png, index-390-story.png). Nhánh này chưa được đưa lên; đừng deploy nhánh `claude/cart-checkout` trước khi chị
+duyệt G9, hoặc gỡ phần này ra trước khi deploy.
+
+**Chữ trên trang** (tiếng Anh, đúng chữ khách thấy; nghĩa tiếng Việt ở sau dấu →):
+- Tiêu đề: "Why we stitch by hand" → Vì sao tụi mình khâu, móc bằng tay
+- Mở đầu: "Most of our dolls and keepsakes start with yarn or fabric and a pair of hands. We make them in small batches." → Phần lớn búp bê và đồ kỷ niệm của tụi mình bắt đầu từ len hoặc vải và một đôi tay. Tụi mình làm từng mẻ nhỏ.
+- Bốn chữ ngắn: "Finished by hand" / "Never rushed" / "Makers paid fairly" / "Checked before it ships" → Hoàn thiện bằng tay / Không bao giờ làm vội / Người làm được trả công công bằng / Kiểm tra trước khi gửi đi
+- Ý 1 (ảnh bé mèo tuxedo, bấm vào mở trang Custom Orders, mục Custom Cat / Dog / Pet Crochet):
+  "Made to look like yours" — "Show us three photos of your pet. We crochet its markings, eye color and coat, and send you a mockup before we start."
+  → Làm giống y bé nhà bạn: Cho tụi mình xem ba tấm ảnh thú cưng của bạn. Tụi mình móc đúng vằn đốm, màu mắt và bộ lông của bé, và gửi bạn bản phác thiết kế trước khi bắt tay làm.
+- Ý 2 (ảnh búp bê linen bỏ túi, mở trang món đó):
+  "No two quite alike" — "Each one is made by hand, so size and shape vary a little. Yours will be its own."
+  → Không món nào giống hệt món nào: Mỗi món được làm bằng tay nên kích thước và dáng hơi khác nhau một chút. Món của bạn sẽ mang nét riêng của nó.
+- Ý 3 (ảnh Elinor và Edward nằm trên tấm len kem, mở trang món đó):
+  "Honest about time" — "Elinor and Edward are crocheted over three to four weeks. It takes that long because hands are not machines, and we say so up front."
+  → Thật thà về thời gian: Elinor và Edward được móc trong ba đến bốn tuần. Lâu vậy vì đôi tay không phải máy móc, và tụi mình nói rõ ngay từ đầu.
+- Ý 4 (ảnh bộ đồ rửa tội, mở trang món đó):
+  "To keep and pass on" — "A christening set, a crocheted bride and groom, a portrait of the pet you miss. Pieces for a shelf or a memory box."
+  → Để giữ và trao lại: Một bộ đồ rửa tội, một cặp cô dâu chú rể móc len, chân dung bé thú cưng bạn thương nhớ. Những món để đặt trên kệ hoặc cất vào hộp kỷ niệm.
+- Tiêu đề nhỏ: "What goes into them" → Bên trong có gì
+- Đoạn chất liệu: "Plain things you can name. A linen pocket doll has a natural linen body, a cotton dress, soft yarn hair and fiberfill inside. Elizabeth and Mr Darcy are crocheted in cotton blend yarn and filled with polyester fiberfill. Their faces are embroidered by hand, and they come with turned wood stands."
+  → Toàn những thứ đơn giản, gọi được tên. Búp bê linen bỏ túi có thân vải linen tự nhiên, váy cotton, tóc len mềm và ruột bông nhồi. Elizabeth và Mr Darcy được móc bằng len pha cotton và nhồi bông polyester. Mặt được thêu tay, và đi kèm đế gỗ tiện.
+- Dòng chữ ngắn dưới đoạn chất liệu: "Cotton yarn · Natural linen · Fiberfill · Hand embroidery · Wooden stands" → Len cotton · Vải linen tự nhiên · Bông nhồi · Thêu tay · Đế gỗ
+- Dòng nơi làm: "Designed in Pearland, Texas, made by hand in the USA and Vietnam." → Thiết kế ở Pearland, Texas, làm bằng tay ở Mỹ và Việt Nam. (xem câu hỏi 1)
+- Link: "See the details on each piece →" (mở trang Shop) → Xem chi tiết từng món →
+- Chữ cho người đọc màn hình (mô tả ảnh):
+  1. "A black-and-white crochet tuxedo cat with a name stitched on its white belly" → Bé mèo tuxedo móc len đen trắng, có tên thêu trên bụng trắng
+  2. "Two linen pocket dolls with curly yarn hair and floral dresses" → Hai búp bê linen bỏ túi, tóc len xoăn, váy hoa
+  3. "Elinor Dashwood and Edward Ferrars crochet dolls on a cream crochet blanket, with his brown top hat" → Búp bê móc Elinor Dashwood và Edward Ferrars trên tấm len móc màu kem, cạnh chiếc mũ chóp nâu của Edward
+  4. "A white christening gown laid out with its bonnet, mittens, socks and booties" → Bộ váy rửa tội màu trắng trải ra cùng mũ, bao tay, vớ và giày nhỏ
+- Link ở trang chủ: "Why we stitch by hand" → Vì sao tụi mình khâu, móc bằng tay
+
+**Chị cần quyết 2 chỗ:**
+1. Dòng nơi làm. Chị đã duyệt "made by hand in the USA and Vietnam" cho mô tả Google của trang For Business (G7) và chân thư
+   email (G8). Trên trang Our Story, dải chữ trên cùng, đoạn câu chuyện thật và chân trang vẫn ghi "Handmade in Vietnam"; ghi
+   chú cũ trong README (dòng 613) cũng dặn không ghi "Handmade in USA". Chị chọn một:
+   a. Đổi dải chữ trên cùng và chân trang của mọi trang thành "Handmade in the USA & Vietnam" (và bỏ ghi chú cũ trong README); hoặc
+   b. Phần mới này giữ đúng chữ của trang: "Designed in Pearland, Texas · Handmade in Vietnam".
+   Chưa có câu trả lời thì trang này có hai cách ghi khác nhau, nên chưa đưa lên được.
+2. Dòng chữ ngắn về chất liệu (Cotton yarn · Natural linen · …) lặp lại đúng đoạn văn ngay trên nó. Giữ (giống trang tham
+   khảo chị thích) hay bỏ cho gọn?
+
 ## Đã duyệt
 - 27/11/2026: dòng ghi chú cuối trang xác nhận booth (`DESK_CONFIG.recordLine`), chị nhắn "Ok duyệt dòng chữ mới".
 - 12/12/2026: G1 (toàn bộ chữ giỏ hàng dưới đây, kể cả 5 dòng thêm 11/12), chị nhắn "ok G1".

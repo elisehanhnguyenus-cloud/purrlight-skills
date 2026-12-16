@@ -80,6 +80,29 @@ Xem trên bản xem thử: trang Shop, từng trang nhóm (bấm ô nhóm ở tr
 
 Câu "Nothing is made before you say yes" là cách làm em đề nghị; chị sửa nếu chị làm khác.
 
+## G8. Email báo đơn thành công gửi khách (16/12/2026, `server/supabase/functions/_shared/order-email.ts`, commit purrlight-web 63cc064 nhánh `claude/cart-checkout`)
+Gửi qua Resend ngay khi khách trả tiền xong. Mỗi đơn chỉ một email. Đơn thử chỉ gửi tới 3 email của chị.
+Người gửi: `Purrlight Studio <orders@studiopurrlight.com>`. Khách bấm Trả lời thì thư về `purrlightstudiollc@gmail.com`.
+Bản mẫu (đơn giả): `/tmp/claude-0/s/246072367654/scratchpad/orderemail/sample.html`.
+
+**Tiêu đề:** "Thank you for your order - Purrlight Studio (#7)"
+
+**Thân thư** (tên, món, địa chỉ là ví dụ giả; mọi câu khác lấy nguyên từ web):
+- "Hi Mira,"
+- "Thank you. Your order is in. Here's everything, so you have it in writing."
+- "Order #7", rồi từng món: tên, "Option: …", "Quantity: 2 · $56.00 ($28.00 each)"
+- "Personalization: …" (chữ khách ghi lúc trả tiền, nếu có)
+- "Subtotal / Shipping / Tax / Total"
+- "Shipping to:" + tên và địa chỉ khách nhập ở Stripe
+- "What happens next": "Every piece is checked by hand before it ships. Most pieces ship with tracking straight from our Vietnam workshop, duties and import fees already paid; a few ready-made pieces ship from our Texas studio. Delivery typically takes 10–14 days once a piece leaves the workshop, though customs can add time, especially toward the end of the year."
+- "Shipping & processing: https://studiopurrlight.com/shipping-returns#shipping"
+- "Anything at all: just reply to this email, or write to purrlightstudiollc@gmail.com."
+- Chân thư: "Made by hand. Made to be kept." / "Purrlight Studio · Designed in Pearland, Texas · Handmade in Vietnam" / "https://studiopurrlight.com/"
+
+**Chị cần quyết 2 chỗ:**
+1. Đoạn "What happens next" nói phần lớn món gửi thẳng từ xưởng Việt Nam, 10–14 ngày. Ghi chú hợp đồng shop (27/11) lại ghi mọi món web có sẵn ở Pearland. Món bán trên web gửi từ đâu, mất mấy ngày?
+2. Chân thư ghi "Handmade in Vietnam". G7 chị đã đổi mô tả Google thành "made by hand in the USA and Vietnam". Đổi chân thư cho giống không?
+
 ## Đã duyệt
 - 27/11/2026: dòng ghi chú cuối trang xác nhận booth (`DESK_CONFIG.recordLine`), chị nhắn "Ok duyệt dòng chữ mới".
 - 12/12/2026: G1 (toàn bộ chữ giỏ hàng dưới đây, kể cả 5 dòng thêm 11/12), chị nhắn "ok G1".

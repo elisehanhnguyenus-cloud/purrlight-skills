@@ -265,7 +265,7 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
 - Email báo đơn cho khách: chị đồng ý làm. Đang làm (workflow wf_090daebd-157) trong thư mục làm việc purrlight-web, CHƯA commit. Chữ email sẽ thành G8 chờ duyệt.
 
 ## 16/12/2026 (tối): kế hoạch tự vận hành + sửa giá thẻ món
-- Kế hoạch tính năng tự vận hành (sửa chữ/banner/popup/blog, tag, ảnh, SEO ảnh, tồn kho, bố cục) đã soạn xong: docs/SELF-RUN-PLAN-2026-12-16.md. CHƯA làm gì; chờ chị trả lời 5 câu ở mục "Decisions for Elise".
+- Kế hoạch tính năng tự vận hành (sửa chữ/banner/popup/blog, tag, ảnh, SEO ảnh, tồn kho, bố cục) đã soạn xong: docs/SELF-RUN-PLAN-2026-12-16.md. CHƯA làm gì. Chị trả lời 16/12 tối: câu 3, 4, 5 ok; tồn kho ĐỔI sang 2 kho: Etsy có hạn mức riêng (~50 món), web + hội chợ dùng chung 1 kho chị tự nhập. Câu 2 ("Đã trừ trên Etsy") bỏ. Đang soạn lại thiết kế tồn kho (workflow stock-two-pools).
 - Trước 02/01 chỉ làm phần tồn kho (P0): tắt "Only N left", nút "Đã trừ trên Etsy" trên mỗi đơn web, nút "Đã hoàn tiền / Trả lại kho", tuổi dữ liệu Etsy trên Tổng quan. Mọi thứ đổi build/trang khách để sau ngày chạy.
 - purrlight-web claude/cart-checkout a098e76: syncCards() trong js/cart.js giờ khớp link product-<id>.html (trước chỉ khớp product.html?id=), nên khi shop mở thẻ món hiện giá web, ẩn dòng sale Etsy. Kiểm trên bản xem thử: 25/25 thẻ món bán trên web khớp giá web, 0 lỗi JS.
 - G9 (USA & Vietnam, bỏ dòng chất liệu, nền kem) ĐÃ DUYỆT và có trên nhánh; bản efc654f cũ vẫn ghi "Handmade in Vietnam", nên deploy từ đầu nhánh.

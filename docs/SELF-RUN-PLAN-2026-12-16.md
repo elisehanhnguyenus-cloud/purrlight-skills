@@ -2,7 +2,12 @@
 
 Elise asked (16/12): edit content, banner, popup and blog from the site; tags; more photos per piece; image SEO/GEO; a stock check (show it or not? where do numbers sync?); some look settings; so one person can run the site alone.
 
-This is the corrected plan (design A, "one place": everything in /manage/, content in Supabase, "Đăng lên web" rebuilds through a Workers Builds Deploy Hook). Nothing here is built yet. Status: waiting for her 5 decisions.
+## Elise's answers (16/12/2026, evening)
+- Verbatim: "vấn đề là tồn kho có thể sẽ khác, do việc chị đi bán ở hội chợ và bán trên web. Chị nghĩ cách tốt nhất cho việc theo dõi tồn kho là có 1 hạn mức riêng cho Etsy khoảng 50 món. hội chợ và website sẽ được nhập chung. các câu còn lại chị ok"
+- Stock model CHANGED: Etsy keeps its own allotment (about 50 pieces); the website and fairs share ONE studio pool whose numbers she enters. The web stops using Etsy quantities as its stock. The "Đã trừ trên Etsy" routine (decision 2) is superseded. A new stock design is being prepared.
+- Approved as recommended: decision 3 (both banners: the thin top line and the big home banner), decision 4 (everything inside /manage/, starting after launch), decision 5 (blog: Claude drafts and she approves for now; she writes in /manage/ from about March).
+
+This is the corrected plan (design A, "one place": everything in /manage/, content in Supabase, "Đăng lên web" rebuilds through a Workers Builds Deploy Hook). Nothing here is built yet. Status: decisions 3-5 approved 16/12; stock redesigned as two pools (see "Elise's answers").
 
 ## Tóm tắt gửi chị
 

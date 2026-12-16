@@ -103,7 +103,7 @@ Bản mẫu (đơn giả): `/tmp/claude-0/s/246072367654/scratchpad/orderemail/s
 1. Đoạn "What happens next" nói phần lớn món gửi thẳng từ xưởng Việt Nam, 10–14 ngày. Ghi chú hợp đồng shop (27/11) lại ghi mọi món web có sẵn ở Pearland. Món bán trên web gửi từ đâu, mất mấy ngày?
 2. Chân thư ghi "Handmade in Vietnam". G7 chị đã đổi mô tả Google thành "made by hand in the USA and Vietnam". Đổi chân thư cho giống không?
 
-## G9. Phần "Why we stitch by hand" trên trang Our Story, và một link từ trang chủ (16/12/2026, `about.html` và `index.html`, nhánh `claude/cart-checkout` của purrlight-web)
+## G9 (ĐÃ DUYỆT 16/12). Phần "Why we stitch by hand" trên trang Our Story, và một link từ trang chủ (16/12/2026, `about.html` và `index.html`, nhánh `claude/cart-checkout` của purrlight-web)
 Ý từ trang tham khảo chị gửi (phần giải thích "vì sao làm như vậy"): một câu mở đầu với vài chữ ngắn, bốn ý có ảnh, một đoạn
 nói chất liệu với vài chữ ngắn. Chữ là của tụi mình, mỗi câu lấy từ điều web đã ghi; ảnh là ảnh thật của chị.
 Vị trí: trang Our Story, sau "Merlin's World — the storybook", trước "Come say hi". Nó thay đoạn ngắn "What we believe" (ý của đoạn
@@ -152,6 +152,7 @@ duyệt G9, hoặc gỡ phần này ra trước khi deploy.
    khảo chị thích) hay bỏ cho gọn?
 
 ## Đã duyệt
+- 16/12/2026: G9 ("Why we stitch by hand" trên Our Story + link trang chủ), chị nhắn "Đổi hết sang USA & Vietnam, bỏ dòng chất liệu": dải chữ trên cùng, chân trang, meta, llms.txt và các câu thương hiệu đổi sang "Handmade in the USA & Vietnam" / "made by hand in the USA and Vietnam"; bỏ dòng chữ ngắn về chất liệu. Nền dải đổi từ xanh xám sang màu kem (chị nhắn "ok đổi màu kem đi"). Dòng nguồn gốc từng món và câu giao hàng giữ nguyên.
 - 27/11/2026: dòng ghi chú cuối trang xác nhận booth (`DESK_CONFIG.recordLine`), chị nhắn "Ok duyệt dòng chữ mới".
 - 12/12/2026: G1 (toàn bộ chữ giỏ hàng dưới đây, kể cả 5 dòng thêm 11/12), chị nhắn "ok G1".
 - 12/12/2026: G6 (chữ cho người đọc màn hình của dải ảnh trang món), chị nhắn "ok G6".

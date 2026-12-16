@@ -5,6 +5,13 @@ Etsy keeps its own allotment; the website and fairs share one studio pool that s
 
 Status: plan final (critic pass). Questions sent to Elise 16/12 evening.
 
+## Elise's answers (16/12/2026, evening)
+- Verbatim: "1. 50 món của Etsy ok / 2. ok / 3. bán trên web / 4. ok"
+- Q1 yes: Etsy's ~50 pieces sit in their own box; Etsy orders ship only from it; counting excludes it.
+- Q2 yes: the made-to-order pieces (and maine-coon-cat) use stock_mode 'made' (no count, max 10 per order). Set at the attended deploy.
+- Q3 CHANGED: dragon-pattern (PDF download) SHOULD sell on the web. Until digital delivery is built, downloads stay unoffered (the code refuses them); digital delivery is a separate feature after the stock branch merges.
+- Q4 yes: Etsy switching an option off or a listing selling out/inactive does not hide the web piece; she uses "Không bán"/"Ẩn" in /manage/.
+
 ## Tóm tắt gửi chị
 
 Chị ơi, em làm kho theo đúng ý chị:

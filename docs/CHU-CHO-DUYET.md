@@ -80,7 +80,7 @@ Xem trên bản xem thử: trang Shop, từng trang nhóm (bấm ô nhóm ở tr
 
 Câu "Nothing is made before you say yes" là cách làm em đề nghị; chị sửa nếu chị làm khác.
 
-## G8. Email báo đơn thành công gửi khách (16/12/2026, `server/supabase/functions/_shared/order-email.ts`, commit purrlight-web 63cc064 nhánh `claude/cart-checkout`)
+## G8. ĐÃ DUYỆT 16/12/2026 — chị trả lời: gửi từ Pearland; chân thư "USA & Vietnam". Câu mới: "Your order ships from our studio in Pearland, Texas." (không hứa số ngày) và "Designed in Pearland, Texas · Handmade in the USA & Vietnam" (commit purrlight-web sau 63cc064). Email báo đơn thành công gửi khách (16/12/2026, `server/supabase/functions/_shared/order-email.ts`, commit purrlight-web 63cc064 nhánh `claude/cart-checkout`)
 Gửi qua Resend ngay khi khách trả tiền xong. Mỗi đơn chỉ một email. Đơn thử chỉ gửi tới 3 email của chị.
 Người gửi: `Purrlight Studio <orders@studiopurrlight.com>`. Khách bấm Trả lời thì thư về `purrlightstudiollc@gmail.com`.
 Bản mẫu (đơn giả): `/tmp/claude-0/s/246072367654/scratchpad/orderemail/sample.html`.

@@ -50,7 +50,7 @@ Chữ mới chỉ là chữ đọc cho người dùng đọc màn hình (khách 
 - Ảnh lớn sau khi chọn ảnh nhỏ: "<tên món> — photo 3"
 Nút lựa chọn dùng lại chữ cũ ("Options", "sold out", "Only N left"), không có chữ mới.
 
-## G7. Nhóm hàng mới và trang For Business (15/12/2026, `js/products.js` CATEGORIES và `business.html`, nhánh `claude/cart-checkout` của purrlight-web)
+## G7. Nhóm hàng mới và trang For Business — ĐÃ DUYỆT 16/12/2026 với chữ chị sửa: Merlin "Crochet cats of original design, made by hand: …", Little Things "Small pieces made by hand to accompany you: …", For Business "We make crochet fiber art and wooden, clay, ceramic and linen pieces by hand. …", mô tả Google "… made by hand in the USA and Vietnam." (em sửa nhẹ ngữ pháp; commit purrlight-web 06b6cc4) (15/12/2026, `js/products.js` CATEGORIES và `business.html`, nhánh `claude/cart-checkout` của purrlight-web)
 Xem trên bản xem thử: trang Shop, từng trang nhóm (bấm ô nhóm ở trang chủ), và trang For Business (menu trên cùng).
 
 **Tên nhóm và câu giới thiệu** (câu này cũng là mô tả Google hiện dưới tên trang):

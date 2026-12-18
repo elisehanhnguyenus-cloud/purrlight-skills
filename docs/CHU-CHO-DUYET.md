@@ -246,7 +246,7 @@ Viết theo đúng việc web đang làm, và theo câu trả lời của chị 
 - **Giỏ hàng**, dưới nút Checkout: "By checking out, you agree to our Terms and Privacy policy." — Bấm Checkout là đồng ý Điều khoản và Chính sách quyền riêng tư.
 - **Chân trang mọi trang:** thêm 2 link Privacy và Terms.
 
-## G15. Bớt chữ trên web — CHỜ DUYỆT (18/12/2026, nhánh `claude/cart-textcut` của purrlight-web, commit 2e71815, sửa theo câu trả lời của chị ở c762947)
+## G15. Bớt chữ trên web — ĐÃ DUYỆT 18/12/2026, chị nhắn "Duyệt G15" (18/12/2026, nhánh `claude/cart-textcut` của purrlight-web, commit 2e71815, sửa theo câu trả lời của chị ở c762947)
 
 Theo yêu cầu của chị ngày 18/12 ("chị thấy text quá nhiều"). Chỉ bỏ hoặc rút ngắn câu có sẵn, không thêm ý mới. Không đụng giá, chính sách, dòng nơi làm và câu của Merlin. Bản đầy đủ (câu cũ, câu mới, lý do): báo cáo rà chữ trong scratchpad `textaudit/REPORT.md`.
 
@@ -284,6 +284,7 @@ Theo yêu cầu của chị ngày 18/12 ("chị thấy text quá nhiều"). Ch�
 - Số chữ hiện trên màn hình (phần thân trang, điện thoại): trang chủ 371 → 332, Shop 413 → 381, Our Story 711 → 411, Hỏi đáp 465 → 383, Shipping & returns 449 → 412, Custom Orders 927 → 858, For business 176 → 149, Partners 250 → 239.
 
 ## Đã duyệt
+- 18/12/2026: G15 (bớt chữ, nút "See more" cho mô tả món, gập truyện Merlin, bỏ câu lặp ở Custom Orders, ẩn tên danh mục lặp, câu Maine Coon và thanh cam kết trang chủ), chị nhắn "Duyệt G15". Dấu chờ duyệt bỏ ở commit 96c2620, đã gộp vào `claude/cart-checkout` và `claude/cart-stock`.
 - 18/12/2026: G11 (khung đánh giá Etsy) và G12 (món làm theo đơn không huỷ, không trả vì đổi ý), chị nhắn "Duyệt G11 và G12, Custom Orders giữ nguyên": quy định huỷ của Custom Orders (huỷ trước 5 ngày được hoàn) giữ nguyên.
 - 18/12/2026: G10 (trang Hỏi đáp, các phần quy trình vẽ lại, đổi trả cho đơn web), chị nhắn "Duyệt G10".
 - 16/12/2026: G9 ("Why we stitch by hand" trên Our Story + link trang chủ), chị nhắn "Đổi hết sang USA & Vietnam, bỏ dòng chất liệu": dải chữ trên cùng, chân trang, meta, llms.txt và các câu thương hiệu đổi sang "Handmade in the USA & Vietnam" / "made by hand in the USA and Vietnam"; bỏ dòng chữ ngắn về chất liệu. Nền dải đổi từ xanh xám sang màu kem (chị nhắn "ok đổi màu kem đi"). Dòng nguồn gốc từng món và câu giao hàng giữ nguyên.

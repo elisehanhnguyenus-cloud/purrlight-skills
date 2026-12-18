@@ -311,3 +311,7 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
 - Chưa có người kiểm độc lập (review bảo mật link tải) — làm sau khi chị trả lời câu quyền bán.
 - Các bước deploy: README bước 12 trên nhánh (sau 02/01, sau khi cart-stock chạy thật). Nếu cart-stock chưa chạy trước 02/01: để dragon-pattern "Không bán".
 
+### 18/12/2026 — G15 đã duyệt
+- Chị nhắn "Duyệt G15". `claude/cart-textcut` 96c2620 (bỏ dấu G15) gộp thẳng vào `claude/cart-checkout` (fast-forward) và vào `claude/cart-stock` (21a11e2; npm test 201/201, check-site OK). Bản xem thử đã dựng xong, See more / truyện gập / thanh cam kết chạy đúng.
+- Còn chờ duyệt: G14 (trang chính sách), G13 (chữ bán PDF, sau câu hỏi quyền bán mẫu con rồng).
+

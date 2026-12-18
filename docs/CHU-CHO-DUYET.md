@@ -246,11 +246,16 @@ Viết theo đúng việc web đang làm, và theo câu trả lời của chị 
 - **Giỏ hàng**, dưới nút Checkout: "By checking out, you agree to our Terms and Privacy policy." — Bấm Checkout là đồng ý Điều khoản và Chính sách quyền riêng tư.
 - **Chân trang mọi trang:** thêm 2 link Privacy và Terms.
 
-## G15. Bớt chữ trên web — CHỜ DUYỆT (18/12/2026, nhánh `claude/cart-textcut` của purrlight-web, commit 2e71815)
+## G15. Bớt chữ trên web — CHỜ DUYỆT (18/12/2026, nhánh `claude/cart-textcut` của purrlight-web, commit 2e71815, sửa theo câu trả lời của chị ở c762947)
 
 Theo yêu cầu của chị ngày 18/12 ("chị thấy text quá nhiều"). Chỉ bỏ hoặc rút ngắn câu có sẵn, không thêm ý mới. Không đụng giá, chính sách, dòng nơi làm và câu của Merlin. Bản đầy đủ (câu cũ, câu mới, lý do): báo cáo rà chữ trong scratchpad `textaudit/REPORT.md`.
 
-- **Mô tả 34 món** (js/products.js): mỗi đoạn còn 1–2 câu (2.178 → 1.000 chữ), vì danh sách "Details & materials" ngay bên dưới đã ghi kích thước, chất liệu, cách giữ, thời gian làm. Các câu cảnh báo giữ nguyên.
+- **Mô tả từng món (sửa theo ý chị, để giữ SEO):** giữ nguyên toàn bộ đoạn mô tả trong trang (Google vẫn đọc hết). Trên điện thoại chỉ hiện 3 dòng (máy tính 4 dòng) và nút "See more" — Xem thêm; bấm vào hiện hết, nút đổi thành "See less" — Thu gọn. Đoạn ngắn không cần thì không có nút.
+- **Our Story:** truyện "Merlin’s World — the storybook" gập dưới tiêu đề, bấm vào mới mở. Không đổi chữ nào.
+- **Custom Orders, bỏ 4 câu bị ghi lần thứ hai** (câu gốc vẫn còn nguyên trên cùng trang): dòng cam kết thứ 2 ở đầu trang; 2 dòng ghi chú cạnh hộp "What's inside" của búp bê; câu "Digital files: paid in full when you order."; dòng chân trang còn "Prices in USD." — Giá tính bằng USD.
+- **Trang danh mục:** ẩn tên danh mục lặp trên từng thẻ món (chữ vẫn trong trang). Trang Shop tất cả vẫn hiện.
+- **Mèo Maine Coon:** "The same body also comes in a Ragdoll colorway, so you can pick the breed you love." → "You pick the colorway." — Bạn chọn màu lông. Dòng chi tiết "Maine Coon or Ragdoll colorway" → "Pick a colorway" — Chọn màu lông.
+- **Thanh cam kết trang chủ:** "Most pieces ship straight from our Vietnam workshop, duties included" → "Ships from our studio in Pearland, Texas, and our workshop in Vietnam" — Gửi từ studio ở Pearland, Texas, và xưởng ở Việt Nam.
 - **Câu trên các trang:**
   - faq.html: (bỏ) — Bỏ 2 hàng “How long” và “Something wrong?” trong bảng 3 cách mua; câu trả lời đã có ngay bên dưới (How long will my order take? / What if my piece arrives damaged or wrong?).
   - index.html: "That is why we only make things meant to be kept: soft heirlooms folded into memory boxes, not landfills." — Vì vậy chúng tôi chỉ làm những món để giữ lâu: kỷ vật mềm mại cất trong hộp kỷ niệm, không phải bãi rác.
@@ -276,7 +281,7 @@ Theo yêu cầu của chị ngày 18/12 ("chị thấy text quá nhiều"). Ch�
   - faq.html: "Tap a question for the details." — Chạm vào câu hỏi để xem chi tiết.
   - custom-orders: "Your pet, in yarn — your markings, your eye color, your coat. A beautiful memorial or a gift they will keep forever." — Thú cưng của bạn bằng len — đúng vằn lông, màu mắt, bộ lông. Một kỷ vật tưởng nhớ đẹp hay món quà giữ mãi.
 - **Chỉ đổi cách trình bày, không đổi chữ:** trang Shipping & returns mỗi câu chính sách xuống một dòng; trang Partners danh sách "Sound like you?" thành từng dòng.
-- Số chữ (phần thân trang, trên điện thoại): trang chủ 371 → 330, Shop 413 → 381, Our Story 711 → 626, Hỏi đáp 465 → 383, Shipping & returns 449 → 412, Custom Orders 931 → 905, For business 176 → 149, trang Bride & Groom 281 → 224.
+- Số chữ hiện trên màn hình (phần thân trang, điện thoại): trang chủ 371 → 332, Shop 413 → 381, Our Story 711 → 411, Hỏi đáp 465 → 383, Shipping & returns 449 → 412, Custom Orders 927 → 858, For business 176 → 149, Partners 250 → 239.
 
 ## Đã duyệt
 - 18/12/2026: G11 (khung đánh giá Etsy) và G12 (món làm theo đơn không huỷ, không trả vì đổi ý), chị nhắn "Duyệt G11 và G12, Custom Orders giữ nguyên": quy định huỷ của Custom Orders (huỷ trước 5 ngày được hoàn) giữ nguyên.

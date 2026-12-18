@@ -18,6 +18,12 @@ Chị ơi, em đã lên cách bán mẫu PDF con rồng trên web:
 2. Link tải dùng 30 ngày, tối đa 10 lần; PDF không hoàn tiền, trừ khi file bị lỗi? (em đề nghị: đồng ý)
 3. Chị hỏi giúp em kế toán: bán file PDF mẫu móc cho khách ở Texas có phải thu thuế bán hàng không? (em đề nghị: trong lúc chờ, cứ thu thuế Texas như bán mẫu in giấy)
 
+## Elise's answers (18/12/2026)
+- Q1: Yes, a PDF counts toward the $55 free US shipping ("Có, tính luôn").
+- Q2: Agreed: link 30 days, 10 downloads; pattern sales final except a faulty file.
+- Timing: open PDF sales on the web AFTER the 02/01 launch ("Sau ngày mở web 02/01"). Build now on `claude/cart-downloads` (from `claude/cart-stock` 9734b8d); deploy mid-January after the stock branch is live.
+- Q3 (accountant, Texas tax on a PDF pattern): still open; default stays "collect Texas tax as for a printed pattern".
+
 ## Questions for Elise
 
 1. Should a PDF pattern count toward the $55 free US shipping?

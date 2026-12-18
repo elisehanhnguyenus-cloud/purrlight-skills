@@ -283,6 +283,97 @@ Theo yêu cầu của chị ngày 18/12 ("chị thấy text quá nhiều"). Ch�
 - **Chỉ đổi cách trình bày, không đổi chữ:** trang Shipping & returns mỗi câu chính sách xuống một dòng; trang Partners danh sách "Sound like you?" thành từng dòng.
 - Số chữ hiện trên màn hình (phần thân trang, điện thoại): trang chủ 371 → 332, Shop 413 → 381, Our Story 711 → 411, Hỏi đáp 465 → 383, Shipping & returns 449 → 412, Custom Orders 927 → 858, For business 176 → 149, Partners 250 → 239.
 
+## G13. Bán mẫu móc dạng file PDF trên web — CHỜ DUYỆT (18/12/2026, nhánh `claude/cart-downloads` của purrlight-web)
+
+
+Chữ theo đúng bản C1–C12 trong `docs/DIGITAL-PATTERN-PLAN-2026-12-16.md` (mục 9), và theo câu trả lời của chị ngày
+18/12: mẫu PDF tính vào mức $55 miễn phí ship; link dùng 30 ngày, tối đa 10 lần tải; mẫu không hoàn tiền, trừ khi file
+lỗi; mở bán sau ngày mở web 02/01; mẫu chỉ để dùng cá nhân, khách không được bán món móc từ mẫu. Không câu nào dùng toy, plush, nursery, safe, "on its way", instant, magical,
+blessed (`tools/check-site.js` chặn các chữ này trên trang tải mẫu và mọi chỗ có dấu `data-pending="G13"`).
+
+Trên các trang HTML, mỗi câu dưới đây có dấu `data-pending="G13"`: web thật (nhánh main) không đưa lên được cho tới
+khi chị duyệt và dấu được bỏ. Câu trong file JS (giỏ hàng, mô tả món, trang Stripe, email) không có dấu, nên ghi ở đây.
+
+### Trang từng món (chỉ mẫu Sleeping Dragon, `digital: true` trong js/products.js)
+
+- **Details & materials, dòng đầu** (C1, `js/products.js`, thay câu "…instant download via Etsy after payment"):
+  "Digital PDF in English, US crochet terms. Buy it here and we email you a download link right after payment, or buy it on Etsy."
+  — File PDF tiếng Anh, thuật ngữ móc kiểu Mỹ. Mua trên web thì shop gửi link tải qua email ngay sau khi trả tiền, hoặc mua trên Etsy.
+- **Details & materials, dòng quyền dùng mẫu** (`js/products.js`, thay câu cũ "Personal-use pattern; finished pieces you
+  make by hand may be sold in small batches with credit to the designer", theo câu trả lời của chị 18/12: mẫu chỉ để
+  dùng cá nhân, khách không được bán món móc từ mẫu):
+  "For personal use only: please don't sell pieces made from this pattern."
+  — Mẫu chỉ để dùng cá nhân: xin đừng bán món móc từ mẫu này.
+  (Lưu ý: phần PERMISSIONS trên listing Etsy hiện vẫn ghi khách được bán thành phẩm theo lô nhỏ; nếu chị muốn hai nơi
+  giống nhau thì cần sửa listing Etsy riêng.)
+- **Details & materials, dòng cuối** (C2, `js/products.js`, thay "Digital download — all sales final"):
+  "Digital download: sales are final. If the file won't open or a page is missing, write to us and we'll put it right."
+  — Hàng tải về không đổi trả. File không mở được hay thiếu trang thì khách nhắn, shop sửa cho.
+- **Mục "Shipping & processing" đổi thành "Delivery"** (C3, `product.html`; `js/main.js` và `tools/build-seo.js` đổi
+  khối này cho mẫu, các món khác giữ nguyên):
+  - Tiêu đề: "Delivery" — Cách nhận mẫu.
+  - "Nothing is mailed. After payment, a download link shows on the thank-you page and arrives by email. It works for 30 days and up to 10 downloads; if it runs out, reply to your order email and we'll send a new one."
+    — Không gửi bưu điện. Trả tiền xong, link tải hiện ở trang cảm ơn và gửi qua email; dùng 30 ngày, tối đa 10 lần; hết thì trả lời email, shop gửi link mới.
+- **Mục "The Purrlight Promise"** (C4, `product.html`, thay câu "Every piece is checked by hand…" cho mẫu):
+  "Questions while you crochet? Reply to your order email and we'll help you through it."
+  — Đang móc có chỗ chưa rõ, khách trả lời email đơn hàng, shop chỉ cho.
+
+### Giỏ hàng (`js/cart.js`)
+
+- **Giỏ chỉ có mẫu, hàng phí ship** (C5): "No shipping: patterns are sent by email." — Không có phí gửi: mẫu gửi qua email.
+  (Dòng thuế dùng câu đã có: "Tax is worked out at checkout.")
+- **Bấm thêm mẫu lần hai** (C6): "This pattern is already in your cart." — Mẫu này đã có trong giỏ.
+
+### Trang thanh toán Stripe, đơn chỉ có mẫu, cạnh ô địa chỉ (C7, `server/supabase/functions/_shared/stripe.ts`)
+
+"Your pattern comes by email; nothing is mailed. We ask for your US address to work out sales tax."
+— Mẫu gửi qua email, không gửi bưu điện. Shop hỏi địa chỉ ở Mỹ để tính thuế.
+
+### Email xác nhận đơn (`server/supabase/functions/_shared/order-email.ts`)
+
+- **Khối tải mẫu** (C8), sau bảng món:
+  - Tiêu đề: "Your pattern" — Mẫu của bạn.
+  - Nút: "Download the PDF" — Tải file PDF.
+  - "The link works for 30 days and up to 10 downloads. If it stops working, just reply to this email." — Link dùng 30 ngày, tối đa 10 lần; link không dùng được thì cứ trả lời email này.
+  - Đơn có từ hai mẫu trở lên: tên từng mẫu hiện trên nút của nó (tên món đã có trên web, không có chữ mới).
+- **"What happens next"** (C9): "Your pattern is ready now: use the button above to download it." — Mẫu đã sẵn sàng, bấm nút ở trên để tải.
+  Đơn chỉ có mẫu: chỉ câu này. Đơn có cả mẫu và món gửi đi: câu này rồi hai câu về gửi hàng đã duyệt.
+  Đơn chỉ có mẫu cũng không có dòng "Shipping", "Shipping to" và link trang giao hàng. Email của đơn không có mẫu giữ nguyên từng chữ.
+
+### Trang tải mẫu (C10, trang mới `order/download.html`, khách mở từ link trong email)
+
+- Tên tab: "Download your pattern — Purrlight Studio"; mô tả trang: "Download your pattern." (trang không cho Google đọc).
+- Tiêu đề: "Download your pattern" — Tải mẫu.
+- Nút: "Download the PDF" — Tải file PDF.
+- Khi đang lấy file: "Getting your file…" — Đang lấy file.
+- Link hết hạn hoặc đã dùng hết: "This link has expired or has been used 10 times. Reply to your order email and we'll send you a new one." — Link hết hạn hoặc đã dùng 10 lần, trả lời email để nhận link mới.
+- Link sai: "This link doesn't work. Please open it again from your order email." — Link không đúng, mở lại từ email.
+- Máy chủ bận: "We couldn't get your file just now. Please try again in a few minutes." — Chưa lấy được file, thử lại sau vài phút.
+- Ảnh Merlin và câu thay ảnh giống trang cảm ơn (đã có, không phải chữ mới).
+
+### Trang cảm ơn sau khi trả tiền (C11, `order/thanks.html`; chỉ hiện khi đơn có mẫu)
+
+- "Your pattern is ready" — Mẫu đã sẵn sàng.
+- Nút: "Download the PDF" — Tải file PDF.
+- "We've emailed you the link too." — Link cũng đã gửi qua email.
+- Trong lúc chờ: "Getting your download link…" — Đang lấy link.
+- Nếu sau khoảng 20 giây chưa có: "Your download link will be in your email in a few minutes." — Vài phút nữa link sẽ có trong email.
+- Đơn chỉ có mẫu: phần "What happens next" (kiểm tay, đóng gói, gửi hàng) không hiện, vì mẫu không gửi đi. Không có chữ mới.
+
+### Trang Shipping & returns, phần mới "Digital patterns" (C12, `shipping-returns.html`)
+
+- Tiêu đề: "Digital patterns" — Mẫu tải về.
+- "Patterns bought on this website are sent by email as a download link, with no shipping charge. Because a file can't be sent back, pattern sales are final. If your file won't open or something is missing, write to us and we'll fix it or refund you."
+  — Mẫu mua trên web gửi bằng link tải qua email, không tính phí gửi. File không trả lại được nên không hoàn tiền; file lỗi hay thiếu thì shop sửa hoặc hoàn tiền.
+
+### Không cần duyệt
+
+Chữ tiếng Việt trong trang quản lý (`manage/manage.js`): nhãn "tải về", "đã tải 2/10 · hạn 25/02", "chưa tải",
+"đã khoá", nút "Làm mới link" và "Chép link", "hàng tải về · PDF v1, 3,2 MB, 20/01", "hàng tải về · chưa có file PDF —
+web chưa bán", cảnh báo "PDF thiếu" và cảnh báo hơn 5 đơn chỉ có mẫu trong 24 giờ.
+
+Chị xác nhận ngày 18/12/2026: mẫu Sleeping Dragon do chị làm ("Đây là do chị làm"), nên shop được bán file PDF trên web riêng.
+
 ## Đã duyệt
 - 18/12/2026: G14 (trang Quyền riêng tư, trang Điều khoản, câu huỷ món làm sẵn trước khi gửi, dòng đồng ý dưới nút Checkout, link ở chân trang), chị nhắn "Duyệt G14". Dấu chờ duyệt bỏ ở commit e70bf9d, đã gộp vào `claude/cart-stock` (43c9b9b). Nên nhờ luật sư đọc một lần.
 - 18/12/2026: G15 (bớt chữ, nút "See more" cho mô tả món, gập truyện Merlin, bỏ câu lặp ở Custom Orders, ẩn tên danh mục lặp, câu Maine Coon và thanh cam kết trang chủ), chị nhắn "Duyệt G15". Dấu chờ duyệt bỏ ở commit 96c2620, đã gộp vào `claude/cart-checkout` và `claude/cart-stock`.

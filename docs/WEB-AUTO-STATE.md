@@ -315,4 +315,6 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
 - Chị nhắn "Duyệt G15". `claude/cart-textcut` 96c2620 (bỏ dấu G15) gộp thẳng vào `claude/cart-checkout` (fast-forward) và vào `claude/cart-stock` (21a11e2; npm test 201/201, check-site OK). Bản xem thử đã dựng xong, See more / truyện gập / thanh cam kết chạy đúng.
 - Còn chờ duyệt: G14 (trang chính sách), G13 (chữ bán PDF, sau câu hỏi quyền bán mẫu con rồng).
 - G14 đã duyệt ("Duyệt G14"): e70bf9d trên cart-checkout, gộp vào cart-stock 43c9b9b. check-site chế độ main giờ qua (0 chữ chờ duyệt trên cart-checkout). Còn chờ: G13 (PDF, sau câu hỏi quyền bán mẫu con rồng).
+- 18/12: chị xác nhận mẫu Sleeping Dragon do chị làm ("Đây là do chị làm") → được bán PDF trên web. G13 đã ghi vào CHU-CHO-DUYET (chờ duyệt). cart-downloads gộp cart-stock mới nhất (e0b650b, đã push): npm test 241/241, deno check OK, check-site OK.
+- Listing Etsy con rồng: PERMISSIONS vẫn cho bán thành phẩm, ghi "Pattern by Anna_Crochet"; web ghi "chỉ dùng riêng". Đã nhắc chị sửa listing nếu muốn giống web.
 

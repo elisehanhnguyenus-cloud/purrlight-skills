@@ -204,6 +204,20 @@ Câu trả lời ngắn sửa ngày 18/12 sau khi người kiểm đọc (để 
 - How it works (Custom Orders): thêm hình cho từng bước và sợi chỉ khâu nối các bước.
 - Ba bước đặt mascot ở trang For Business.
 
+## G11. Đánh giá của khách từ Etsy trên web (18/12/2026, nhánh `claude/cart-checkout` của purrlight-web, commit c07981f)
+
+Đánh giá lấy thẳng từ Etsy mỗi ngày (phần máy chủ đưa lên trong buổi 22/12). Chữ khách viết, số sao, điểm trung bình và tổng số đánh giá đều là của Etsy, web không sửa. Hiện mọi mức sao, mới nhất trước, không chọn lọc. Không hiện tên hay ảnh người mua. Khi máy chủ chưa có dữ liệu thì khung tự ẩn.
+
+**Trang chủ** (sau phần video, trước "Why Purrlight?"): 3 đánh giá mới nhất.
+- Tiêu đề: "Reviews from our Etsy shop" — Đánh giá từ shop Etsy của chúng tôi.
+- Link: "All reviews on Etsy →" — Xem tất cả đánh giá trên Etsy.
+- Dòng tổng: "4.9 out of 5 · 128 reviews on our Etsy shop" (số thật lấy từ Etsy; điểm chỉ làm tròn xuống, không bao giờ cao hơn Etsy).
+
+**Trang từng món** (trước "You may also love"): chỉ đánh giá Etsy gắn với đúng món đó, tối đa 6; món chưa có đánh giá thì không hiện.
+- Tiêu đề: "What buyers said on Etsy" — Người mua nói gì trên Etsy.
+
+**Dưới mỗi đánh giá:** "Etsy buyer · November 2026" (người mua trên Etsy · tháng), trang chủ có thêm tên món kèm link. Người dùng trình đọc màn hình nghe "Rated 5 out of 5".
+
 ## Đã duyệt
 - 16/12/2026: G9 ("Why we stitch by hand" trên Our Story + link trang chủ), chị nhắn "Đổi hết sang USA & Vietnam, bỏ dòng chất liệu": dải chữ trên cùng, chân trang, meta, llms.txt và các câu thương hiệu đổi sang "Handmade in the USA & Vietnam" / "made by hand in the USA and Vietnam"; bỏ dòng chữ ngắn về chất liệu. Nền dải đổi từ xanh xám sang màu kem (chị nhắn "ok đổi màu kem đi"). Dòng nguồn gốc từng món và câu giao hàng giữ nguyên.
 - 27/11/2026: dòng ghi chú cuối trang xác nhận booth (`DESK_CONFIG.recordLine`), chị nhắn "Ok duyệt dòng chữ mới".

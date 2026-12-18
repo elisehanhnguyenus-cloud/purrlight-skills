@@ -295,3 +295,11 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
 - Commit tiếp: giỏ hàng hiện ảnh đúng lựa chọn (optPhoto), như trang món và email. Đã merge cả hai vào `claude/cart-stock` (14c28b2).
 - Khi lên web thật: Tally form M1KOkY còn chuyển hướng về địa chỉ github.io cũ và tên form cũ; drafts/ có file chính sách cũ (không đưa lên web).
 - Sau này nếu muốn ô tích "đồng ý" ngay trên trang Stripe: Stripe consent_collection (máy chủ), làm sau.
+
+### 18/12/2026 — bớt chữ (G15): câu trả lời của chị
+- Chị lo bớt chữ ảnh hưởng SEO; chị chọn: thêm "See more" để khách vẫn đọc hết mà trang không ngộp. Cách làm: mô tả món giữ nguyên toàn bộ trong HTML (Google vẫn đọc), chỉ hiện ~3 dòng + nút "See more". Các câu lặp ở trang khác (A2–A21) vẫn bỏ.
+- Chị chọn thêm: gập truyện Merlin ở Our Story (B1), bỏ câu lặp ở Custom Orders (B2–B5), ẩn tên danh mục lặp trên thẻ món (B8). Không ẩn "Coming soon" thìa xà cừ, không bỏ cả bảng "Three ways to buy".
+- Maine Coon: ghi chung "pick a colorway", bỏ chữ Ragdoll. Thanh cam kết trang chủ: đổi theo câu giao hàng đã duyệt (Pearland, Texas, và xưởng Việt Nam).
+- Đang làm trên nhánh `claude/cart-textcut`; G15 chưa duyệt (chị hỏi SEO trước).
+- Nhánh PDF `claude/cart-downloads` (4 commit, chưa push) bị ngắt khi container khởi động lại; đang chạy tiếp: README Tests, chạy hết bài thử, đưa G13-WORDS.md ra khỏi repo.
+

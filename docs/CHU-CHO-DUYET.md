@@ -296,9 +296,14 @@ khi chị duyệt và dấu được bỏ. Câu trong file JS (giỏ hàng, mô 
 
 ### Trang từng món (chỉ mẫu Sleeping Dragon, `digital: true` trong js/products.js)
 
-- **Details & materials, dòng đầu** (C1, `js/products.js`, thay câu "…instant download via Etsy after payment"):
-  "Digital PDF in English, US crochet terms. Buy it here and we email you a download link right after payment, or buy it on Etsy."
-  — File PDF tiếng Anh, thuật ngữ móc kiểu Mỹ. Mua trên web thì shop gửi link tải qua email ngay sau khi trả tiền, hoặc mua trên Etsy.
+- **Details & materials, dòng đầu** (C1, thay câu "…instant download via Etsy after payment"). Sửa 18/12 sau vòng soát
+  lỗi: câu C1 tách làm hai, để trang không hứa gửi link qua web khi web chưa bán mẫu (chưa mở bán, chị chọn "Không
+  bán", shop đóng, hoặc không tải được danh sách giá):
+  - Phần luôn hiện (`js/products.js`, đúng cả khi mua trên Etsy): "Digital PDF in English, US crochet terms."
+    — File PDF tiếng Anh, thuật ngữ móc kiểu Mỹ.
+  - Phần chỉ hiện khi danh sách giá của web báo đang bán mẫu này (`js/cart.js`, chữ `pdfHere`, nối ngay sau phần trên
+    trên cùng một dòng): "Buy it here and we email you a download link right after payment, or buy it on Etsy."
+    — Mua trên web thì shop gửi link tải qua email ngay sau khi trả tiền, hoặc mua trên Etsy.
 - **Details & materials, dòng quyền dùng mẫu** (`js/products.js`, thay câu cũ "Personal-use pattern; finished pieces you
   make by hand may be sold in small batches with credit to the designer", theo câu trả lời của chị 18/12: mẫu chỉ để
   dùng cá nhân, khách không được bán món móc từ mẫu):
@@ -309,20 +314,25 @@ khi chị duyệt và dấu được bỏ. Câu trong file JS (giỏ hàng, mô 
 - **Details & materials, dòng cuối** (C2, `js/products.js`, thay "Digital download — all sales final"):
   "Digital download: sales are final. If the file won't open or a page is missing, write to us and we'll put it right."
   — Hàng tải về không đổi trả. File không mở được hay thiếu trang thì khách nhắn, shop sửa cho.
-- **Mục "Shipping & processing" đổi thành "Delivery"** (C3, `product.html`; `js/main.js` và `tools/build-seo.js` đổi
-  khối này cho mẫu, các món khác giữ nguyên):
+- **Mục "Shipping & processing" đổi thành "Delivery"** (C3, `product.html`; `js/main.js` và `tools/build-seo.js` ẩn
+  khối "Shipping & processing" của mẫu, các món khác giữ nguyên). Sửa 18/12 sau vòng soát lỗi: khối "Delivery" để ẩn
+  sẵn, `js/cart.js` chỉ cho hiện khi danh sách giá của web báo đang bán mẫu này; khi web chưa bán, trang mẫu không có
+  khối giao hàng nào (mua trên Etsy thì Etsy giao file như thường). Chữ không đổi:
   - Tiêu đề: "Delivery" — Cách nhận mẫu.
   - "Nothing is mailed. After payment, a download link shows on the thank-you page and arrives by email. It works for 30 days and up to 10 downloads; if it runs out, reply to your order email and we'll send a new one."
     — Không gửi bưu điện. Trả tiền xong, link tải hiện ở trang cảm ơn và gửi qua email; dùng 30 ngày, tối đa 10 lần; hết thì trả lời email, shop gửi link mới.
 - **Mục "The Purrlight Promise"** (C4, `product.html`, thay câu "Every piece is checked by hand…" cho mẫu):
-  "Questions while you crochet? Reply to your order email and we'll help you through it."
-  — Đang móc có chỗ chưa rõ, khách trả lời email đơn hàng, shop chỉ cho.
+  "Questions while you crochet? Write to us and we'll help you through it."
+  — Đang móc có chỗ chưa rõ, khách nhắn cho shop, shop chỉ cho. (Đúng cho cả khách mua trên web lẫn trên Etsy.)
 
 ### Giỏ hàng (`js/cart.js`)
 
 - **Giỏ chỉ có mẫu, hàng phí ship** (C5): "No shipping: patterns are sent by email." — Không có phí gửi: mẫu gửi qua email.
   (Dòng thuế dùng câu đã có: "Tax is worked out at checkout.")
 - **Bấm thêm mẫu lần hai** (C6): "This pattern is already in your cart." — Mẫu này đã có trong giỏ.
+  (Từ 18/12 câu này cũng hiện khi máy chủ báo giỏ có hơn một bản của mẫu và giỏ tự giảm về một; không có chữ mới. Giỏ
+  có hai lựa chọn của cùng một mẫu thì giỏ dùng câu đã có: "We can't hold all of {tên mẫu} together. Please take one of
+  them out.")
 
 ### Trang thanh toán Stripe, đơn chỉ có mẫu, cạnh ô địa chỉ (C7, `server/supabase/functions/_shared/stripe.ts`)
 
@@ -370,7 +380,9 @@ khi chị duyệt và dấu được bỏ. Câu trong file JS (giỏ hàng, mô 
 
 Chữ tiếng Việt trong trang quản lý (`manage/manage.js`): nhãn "tải về", "đã tải 2/10 · hạn 25/02", "chưa tải",
 "đã khoá", nút "Làm mới link" và "Chép link", "hàng tải về · PDF v1, 3,2 MB, 20/01", "hàng tải về · chưa có file PDF —
-web chưa bán", cảnh báo "PDF thiếu" và cảnh báo hơn 5 đơn chỉ có mẫu trong 24 giờ.
+web chưa bán", cảnh báo "PDF thiếu", cảnh báo hơn 5 đơn chỉ có mẫu trong 24 giờ, và (thêm 18/12) cảnh báo "Kho file PDF
+đang để công khai — ai đoán được tên file là tải được mẫu không cần mua. Chị vào Supabase, mục Storage, bucket
+“downloads”, tắt Public ngay." khi kho file lỡ bị để công khai.
 
 Chị xác nhận ngày 18/12/2026: mẫu Sleeping Dragon do chị làm ("Đây là do chị làm"), nên shop được bán file PDF trên web riêng.
 

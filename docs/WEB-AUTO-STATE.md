@@ -317,4 +317,6 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
 - G14 đã duyệt ("Duyệt G14"): e70bf9d trên cart-checkout, gộp vào cart-stock 43c9b9b. check-site chế độ main giờ qua (0 chữ chờ duyệt trên cart-checkout). Còn chờ: G13 (PDF, sau câu hỏi quyền bán mẫu con rồng).
 - 18/12: chị xác nhận mẫu Sleeping Dragon do chị làm ("Đây là do chị làm") → được bán PDF trên web. G13 đã ghi vào CHU-CHO-DUYET (chờ duyệt). cart-downloads gộp cart-stock mới nhất (e0b650b, đã push): npm test 241/241, deno check OK, check-site OK.
 - Listing Etsy con rồng: PERMISSIONS vẫn cho bán thành phẩm, ghi "Pattern by Anna_Crochet"; web ghi "chỉ dùng riêng". Đã nhắc chị sửa listing nếu muốn giống web.
+- 18/12: người kiểm độc lập soát nhánh PDF: không lỗi nghiêm trọng, 7 lỗi nhỏ + 2 nit → đã sửa (42ed741), thêm 18a486f (câu "Questions while you crochet? Write to us…" đúng cho cả khách Etsy). Đã push. Bài thử: npm test 243, SQL 188, rollback 166/143, deno 14, check-site OK.
+- Khi deploy PDF (README bước 12): bucket `downloads` phải private; setting `downloads_in_test` mặc định false (đơn thử không tải file thật); trang quản lý báo đỏ nếu bucket để công khai.
 

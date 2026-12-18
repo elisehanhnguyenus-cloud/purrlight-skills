@@ -303,3 +303,11 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
 - Đang làm trên nhánh `claude/cart-textcut`; G15 chưa duyệt (chị hỏi SEO trước).
 - Nhánh PDF `claude/cart-downloads` (4 commit, chưa push) bị ngắt khi container khởi động lại; đang chạy tiếp: README Tests, chạy hết bài thử, đưa G13-WORDS.md ra khỏi repo.
 
+### 18/12/2026 — bán PDF: nhánh `claude/cart-downloads` đã push (926f008)
+- 6 commit trên cart-stock 9734b8d (chưa gộp 4 commit mới của cart-stock: trang chính sách, dòng đồng ý, ảnh lựa chọn; merge-tree không xung đột, chưa thử chung).
+- Bài thử: npm test 241/241, SQL 185/185, rollback 143/143 và downloads 166/166, deno check OK, test:deno 12/12, check-site OK.
+- Chữ chờ duyệt G13 (C1–C12 + dòng "For personal use only…"): /tmp/claude-0/s/246072367654/scratchpad/pdf/G13-WORDS.md (chưa ghi vào CHU-CHO-DUYET).
+- CÂU HỎI QUAN TRỌNG cho chị: listing Etsy ghi "Pattern by Anna_Crochet – Sleeping Dragon" → chị có quyền bán lại file PDF này trên web riêng không? Listing Etsy còn cho phép bán thành phẩm, trái với câu chị chọn "chỉ dùng riêng".
+- Chưa có người kiểm độc lập (review bảo mật link tải) — làm sau khi chị trả lời câu quyền bán.
+- Các bước deploy: README bước 12 trên nhánh (sau 02/01, sau khi cart-stock chạy thật). Nếu cart-stock chưa chạy trước 02/01: để dragon-pattern "Không bán".
+

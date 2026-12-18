@@ -151,7 +151,7 @@ duyệt G9, hoặc gỡ phần này ra trước khi deploy.
 2. Dòng chữ ngắn về chất liệu (Cotton yarn · Natural linen · …) lặp lại đúng đoạn văn ngay trên nó. Giữ (giống trang tham
    khảo chị thích) hay bỏ cho gọn?
 
-## G10. Trang Hỏi đáp và các phần quy trình vẽ lại (17/12/2026, sửa 18/12, nhánh `claude/cart-checkout` của purrlight-web, commit 6283afa)
+## G10. Trang Hỏi đáp và các phần quy trình vẽ lại — ĐÃ DUYỆT 18/12/2026, chị nhắn "Duyệt G10" (17/12/2026, sửa 18/12, nhánh `claude/cart-checkout` của purrlight-web, commit 6283afa; dấu chờ duyệt đã bỏ ở 3ecc227)
 
 Chữ mới đều mang dấu `data-pending="G10"`. Bản xem thử hiện được; web thật (nhánh main) sẽ không dựng nếu còn dấu này. Chị duyệt xong thì em bỏ dấu.
 
@@ -191,7 +191,7 @@ Câu trả lời ngắn sửa ngày 18/12 sau khi người kiểm đọc (để 
 - Trả tiền Custom Orders: "Pay it any of the ways shown on our Custom Orders page" — không ghi tên Zelle ở trang Hỏi đáp.
 - Liên hệ: "By email, any time." — Qua email, lúc nào cũng được.
 
-**Câu hỏi còn mở:** món làm theo đơn nhưng không cá nhân hoá (ví dụ mèo Maine Coon) mua trên web, khách có được trả trong 14 ngày vì đổi ý không? Hiện câu chữ chỉ nói "ready-made pieces" (món làm sẵn) và "pieces personalized for you" (món cá nhân hoá).
+**Câu hỏi đã trả lời 18/12:** món làm theo đơn mua trên web thì không hoàn, không huỷ (chị nhắn "Món theo đơn ko hoàn ko hủy"). Câu chữ mới cho việc này nằm ở G12.
 
 **5. Trang cảm ơn sau khi mua trên web.** Phần "What happens next" có 3 bước:
 1. "Your receipt — Our email lists your pieces and your order number."
@@ -218,7 +218,16 @@ Câu trả lời ngắn sửa ngày 18/12 sau khi người kiểm đọc (để 
 
 **Dưới mỗi đánh giá:** "Etsy buyer · November 2026" (người mua trên Etsy · tháng), trang chủ có thêm tên món kèm link. Người dùng trình đọc màn hình nghe "Rated 5 out of 5".
 
+## G12. Món làm theo đơn mua trên web: không huỷ, không trả vì đổi ý (18/12/2026, nhánh `claude/cart-checkout` của purrlight-web, commit 3ecc227)
+
+Theo quyết định của chị ngày 18/12 ("Món theo đơn ko hoàn ko hủy"). Món hỏng hoặc sai vẫn theo câu đã duyệt: shop chịu 100%.
+
+- **Trang Shipping & returns**, phần "Orders on this website", thêm một dòng: "Pieces marked Made to order can’t be cancelled or returned for a change of mind." — Món có nhãn Made to order thì không huỷ được và không trả vì đổi ý.
+- **Trang từng món** (chỉ 20 món có nhãn Made to order), trong mục Shipping & processing: cùng câu trên.
+- **Trang Hỏi đáp**, câu "Can I return a piece?": câu trả lời ngắn thêm "Made-to-order pieces: no." — Món làm theo đơn: không; phần chi tiết chép lại câu trên.
+
 ## Đã duyệt
+- 18/12/2026: G10 (trang Hỏi đáp, các phần quy trình vẽ lại, đổi trả cho đơn web), chị nhắn "Duyệt G10".
 - 16/12/2026: G9 ("Why we stitch by hand" trên Our Story + link trang chủ), chị nhắn "Đổi hết sang USA & Vietnam, bỏ dòng chất liệu": dải chữ trên cùng, chân trang, meta, llms.txt và các câu thương hiệu đổi sang "Handmade in the USA & Vietnam" / "made by hand in the USA and Vietnam"; bỏ dòng chữ ngắn về chất liệu. Nền dải đổi từ xanh xám sang màu kem (chị nhắn "ok đổi màu kem đi"). Dòng nguồn gốc từng món và câu giao hàng giữ nguyên.
 - 27/11/2026: dòng ghi chú cuối trang xác nhận booth (`DESK_CONFIG.recordLine`), chị nhắn "Ok duyệt dòng chữ mới".
 - 12/12/2026: G1 (toàn bộ chữ giỏ hàng dưới đây, kể cả 5 dòng thêm 11/12), chị nhắn "ok G1".

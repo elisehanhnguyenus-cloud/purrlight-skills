@@ -226,7 +226,7 @@ Theo quyết định của chị ngày 18/12 ("Món theo đơn ko hoàn ko hủy
 - **Trang từng món** (chỉ 20 món có nhãn Made to order), trong mục Shipping & processing: cùng câu trên.
 - **Trang Hỏi đáp**, câu "Can I return a piece?": câu trả lời ngắn thêm "Made-to-order pieces: no." — Món làm theo đơn: không; phần chi tiết chép lại câu trên.
 
-## G14. Trang Quyền riêng tư, trang Điều khoản, dòng đồng ý dưới nút Checkout — CHỜ DUYỆT (18/12/2026, nhánh `claude/cart-checkout` của purrlight-web, commit 32b875e)
+## G14. Trang Quyền riêng tư, trang Điều khoản, dòng đồng ý dưới nút Checkout — ĐÃ DUYỆT 18/12/2026, chị nhắn "Duyệt G14" (18/12/2026, nhánh `claude/cart-checkout` của purrlight-web, commit 32b875e)
 
 Viết theo đúng việc web đang làm, và theo câu trả lời của chị ngày 18/12: ghi chung thời gian giữ, món làm sẵn được huỷ nếu email trước khi gửi, mẫu PDF chỉ dùng riêng, xác nhận 3 câu (không bán thông tin khách; ảnh và mẫu là của shop; giới hạn trách nhiệm). Ngày hiệu lực: 02/01/2027. Nên nhờ luật sư đọc một lần.
 
@@ -284,6 +284,7 @@ Theo yêu cầu của chị ngày 18/12 ("chị thấy text quá nhiều"). Ch�
 - Số chữ hiện trên màn hình (phần thân trang, điện thoại): trang chủ 371 → 332, Shop 413 → 381, Our Story 711 → 411, Hỏi đáp 465 → 383, Shipping & returns 449 → 412, Custom Orders 927 → 858, For business 176 → 149, Partners 250 → 239.
 
 ## Đã duyệt
+- 18/12/2026: G14 (trang Quyền riêng tư, trang Điều khoản, câu huỷ món làm sẵn trước khi gửi, dòng đồng ý dưới nút Checkout, link ở chân trang), chị nhắn "Duyệt G14". Dấu chờ duyệt bỏ ở commit e70bf9d, đã gộp vào `claude/cart-stock` (43c9b9b). Nên nhờ luật sư đọc một lần.
 - 18/12/2026: G15 (bớt chữ, nút "See more" cho mô tả món, gập truyện Merlin, bỏ câu lặp ở Custom Orders, ẩn tên danh mục lặp, câu Maine Coon và thanh cam kết trang chủ), chị nhắn "Duyệt G15". Dấu chờ duyệt bỏ ở commit 96c2620, đã gộp vào `claude/cart-checkout` và `claude/cart-stock`.
 - 18/12/2026: G11 (khung đánh giá Etsy) và G12 (món làm theo đơn không huỷ, không trả vì đổi ý), chị nhắn "Duyệt G11 và G12, Custom Orders giữ nguyên": quy định huỷ của Custom Orders (huỷ trước 5 ngày được hoàn) giữ nguyên.
 - 18/12/2026: G10 (trang Hỏi đáp, các phần quy trình vẽ lại, đổi trả cho đơn web), chị nhắn "Duyệt G10".

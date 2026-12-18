@@ -151,7 +151,7 @@ duyệt G9, hoặc gỡ phần này ra trước khi deploy.
 2. Dòng chữ ngắn về chất liệu (Cotton yarn · Natural linen · …) lặp lại đúng đoạn văn ngay trên nó. Giữ (giống trang tham
    khảo chị thích) hay bỏ cho gọn?
 
-## G10. Trang Hỏi đáp và các phần quy trình vẽ lại (17/12/2026, nhánh `claude/cart-checkout` của purrlight-web, commit 9aecb4c)
+## G10. Trang Hỏi đáp và các phần quy trình vẽ lại (17/12/2026, sửa 18/12, nhánh `claude/cart-checkout` của purrlight-web, commit 6283afa)
 
 Chữ mới đều mang dấu `data-pending="G10"`. Bản xem thử hiện được; web thật (nhánh main) sẽ không dựng nếu còn dấu này. Chị duyệt xong thì em bỏ dấu.
 
@@ -184,12 +184,21 @@ Một số câu trả lời mới chưa có ở trang khác:
 - "Yes: any piece with an Add to Cart button." — Mua được ngay trên web với món có nút Add to Cart.
 - "Close, but never identical." — Giống ảnh nhưng không bao giờ y hệt.
 
+Câu trả lời ngắn sửa ngày 18/12 sau khi người kiểm đọc (để không nói nhiều hơn trang gốc):
+- Huỷ đơn làm riêng: "Yes, if you cancel at least 5 days before we start." — Được, nếu huỷ trước khi bắt đầu làm ít nhất 5 ngày.
+- Câu hỏi đổi tên thành "Can I return a piece?"; trả lời ngắn: "Ready-made pieces bought here: within 14 days of delivery. Etsy and Custom Orders have their own terms." — Món làm sẵn mua trên web: trả trong 14 ngày sau khi nhận. Etsy và Custom Orders có điều khoản riêng. (Bỏ chữ "exchange" vì web chưa có đổi món.)
+- Cách giữ món: "Gently. Your piece's Details & materials say how." — Nhẹ tay; mục Details & materials của từng món ghi cách giữ.
+- Trả tiền Custom Orders: "Pay it any of the ways shown on our Custom Orders page" — không ghi tên Zelle ở trang Hỏi đáp.
+- Liên hệ: "By email, any time." — Qua email, lúc nào cũng được.
+
+**Câu hỏi còn mở:** món làm theo đơn nhưng không cá nhân hoá (ví dụ mèo Maine Coon) mua trên web, khách có được trả trong 14 ngày vì đổi ý không? Hiện câu chữ chỉ nói "ready-made pieces" (món làm sẵn) và "pieces personalized for you" (món cá nhân hoá).
+
 **5. Trang cảm ơn sau khi mua trên web.** Phần "What happens next" có 3 bước:
 1. "Your receipt — Our email lists your pieces and your order number."
 2. "Checked by hand — Every piece is checked by hand before it ships."
 3. "Packed and shipped — Orders placed on this website ship from our studio in Pearland, Texas, and our workshop in Vietnam."
 
-**6. Custom Orders.** Dưới "Pay your deposit" có hình hai nửa: "50% deposit, when you order" và "50% balance, when you approve the photo". Chân trang có thêm link "Questions & answers".
+**6. Custom Orders.** Dưới "Pay your deposit" có hình hai nửa: "50% deposit, when you order" và "50% balance, when you approve the photo", kèm dòng nhỏ "Digital files: paid in full when you order." (file tải về trả đủ một lần, đúng như câu trên trang). Chân trang có thêm link "Questions & answers".
 
 **Không đổi chữ, chỉ vẽ lại:**
 - How it works (Custom Orders): thêm hình cho từng bước và sợi chỉ khâu nối các bước.

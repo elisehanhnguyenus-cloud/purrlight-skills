@@ -283,7 +283,7 @@ Theo yêu cầu của chị ngày 18/12 ("chị thấy text quá nhiều"). Ch�
 - **Chỉ đổi cách trình bày, không đổi chữ:** trang Shipping & returns mỗi câu chính sách xuống một dòng; trang Partners danh sách "Sound like you?" thành từng dòng.
 - Số chữ hiện trên màn hình (phần thân trang, điện thoại): trang chủ 371 → 332, Shop 413 → 381, Our Story 711 → 411, Hỏi đáp 465 → 383, Shipping & returns 449 → 412, Custom Orders 927 → 858, For business 176 → 149, Partners 250 → 239.
 
-## G13. Bán mẫu móc dạng file PDF trên web — CHỜ DUYỆT (18/12/2026, nhánh `claude/cart-downloads` của purrlight-web)
+## G13. Bán mẫu móc dạng file PDF trên web — ĐÃ DUYỆT 18/12/2026, chị nhắn "ok duyệt lên" (18/12/2026, nhánh `claude/cart-downloads` của purrlight-web)
 
 
 Chữ theo đúng bản C1–C12 trong `docs/DIGITAL-PATTERN-PLAN-2026-12-16.md` (mục 9), và theo câu trả lời của chị ngày
@@ -387,6 +387,7 @@ web chưa bán", cảnh báo "PDF thiếu", cảnh báo hơn 5 đơn chỉ có m
 Chị xác nhận ngày 18/12/2026: mẫu Sleeping Dragon do chị làm ("Đây là do chị làm"), nên shop được bán file PDF trên web riêng.
 
 ## Đã duyệt
+- 18/12/2026: G13 (chữ cho phần bán file PDF mẫu móc trên web), chị nhắn "ok duyệt lên". Dấu chờ duyệt bỏ ở commit 89f687f trên `claude/cart-downloads`. Mở bán sau ngày mở web 02/01, khoảng giữa tháng 1, theo README bước 12.
 - 18/12/2026: G14 (trang Quyền riêng tư, trang Điều khoản, câu huỷ món làm sẵn trước khi gửi, dòng đồng ý dưới nút Checkout, link ở chân trang), chị nhắn "Duyệt G14". Dấu chờ duyệt bỏ ở commit e70bf9d, đã gộp vào `claude/cart-stock` (43c9b9b). Nên nhờ luật sư đọc một lần.
 - 18/12/2026: G15 (bớt chữ, nút "See more" cho mô tả món, gập truyện Merlin, bỏ câu lặp ở Custom Orders, ẩn tên danh mục lặp, câu Maine Coon và thanh cam kết trang chủ), chị nhắn "Duyệt G15". Dấu chờ duyệt bỏ ở commit 96c2620, đã gộp vào `claude/cart-checkout` và `claude/cart-stock`.
 - 18/12/2026: G11 (khung đánh giá Etsy) và G12 (món làm theo đơn không huỷ, không trả vì đổi ý), chị nhắn "Duyệt G11 và G12, Custom Orders giữ nguyên": quy định huỷ của Custom Orders (huỷ trước 5 ngày được hoàn) giữ nguyên.

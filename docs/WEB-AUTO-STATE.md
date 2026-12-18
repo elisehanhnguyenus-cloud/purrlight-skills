@@ -319,4 +319,5 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
 - Listing Etsy con rồng: PERMISSIONS vẫn cho bán thành phẩm, ghi "Pattern by Anna_Crochet"; web ghi "chỉ dùng riêng". Đã nhắc chị sửa listing nếu muốn giống web.
 - 18/12: người kiểm độc lập soát nhánh PDF: không lỗi nghiêm trọng, 7 lỗi nhỏ + 2 nit → đã sửa (42ed741), thêm 18a486f (câu "Questions while you crochet? Write to us…" đúng cho cả khách Etsy). Đã push. Bài thử: npm test 243, SQL 188, rollback 166/143, deno 14, check-site OK.
 - Khi deploy PDF (README bước 12): bucket `downloads` phải private; setting `downloads_in_test` mặc định false (đơn thử không tải file thật); trang quản lý báo đỏ nếu bucket để công khai.
+- 18/12: G13 đã duyệt ("ok duyệt lên") → 89f687f trên cart-downloads (đã push). Không còn chữ nào chờ duyệt. PDF vẫn chỉ mở bán sau 02/01 (README bước 12, sau khi cart-stock chạy thật; cần chị gửi file PDF qua Drive, không bật chia sẻ công khai).
 

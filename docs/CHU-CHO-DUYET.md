@@ -151,6 +151,50 @@ duyệt G9, hoặc gỡ phần này ra trước khi deploy.
 2. Dòng chữ ngắn về chất liệu (Cotton yarn · Natural linen · …) lặp lại đúng đoạn văn ngay trên nó. Giữ (giống trang tham
    khảo chị thích) hay bỏ cho gọn?
 
+## G10. Trang Hỏi đáp và các phần quy trình vẽ lại (17/12/2026, nhánh `claude/cart-checkout` của purrlight-web, commit 9aecb4c)
+
+Chữ mới đều mang dấu `data-pending="G10"`. Bản xem thử hiện được; web thật (nhánh main) sẽ không dựng nếu còn dấu này. Chị duyệt xong thì em bỏ dấu.
+
+Mọi con số trên trang Hỏi đáp đều chép từ trang đã có, hoặc đọc từ catalog (phí ship $5.99, miễn phí từ $55). Nếu chỗ gốc đổi mà trang Hỏi đáp không đổi theo, máy kiểm sẽ chặn không cho đưa lên.
+
+**1. Đổi trả cho đơn mua trên web** (trang Shipping & returns, và trang Hỏi đáp chép lại). Phần lớn lấy từ bản nháp chị OK ngày 28/11 (đổi trả 14 ngày):
+- "Arrived damaged or wrong? It's on us, 100%. Email us with your order number and photos, and we'll replace it or refund you in full, including shipping." — Hàng hỏng hoặc sai: shop chịu 100%, gửi email kèm số đơn và ảnh, shop gửi món mới hoặc hoàn đủ tiền, kể cả tiền ship.
+- "Changed your mind? You may return a ready-made piece within 14 days of delivery, unused and in its original condition. Email us with your order number to start a return, and we'll confirm the return address. Return shipping is yours to cover, unless the piece arrived damaged or we made a mistake." — Đổi ý: trả món làm sẵn trong 14 ngày kể từ khi nhận, chưa dùng, còn nguyên. Khách trả tiền ship gửi lại, trừ khi món hỏng hoặc shop làm sai.
+- **Câu mới, chưa có trong bản nháp:** "Pieces personalized for you can't be returned for a change of mind." — Món cá nhân hoá (khắc tên, làm theo ảnh) không trả được vì đổi ý.
+- "Refunds go back to your card through Stripe, typically within 5–10 business days after we receive and check the return." — Tiền hoàn về thẻ qua Stripe, thường 5–10 ngày làm việc sau khi shop nhận và kiểm món.
+
+**2. Trang Shipping & returns**
+- Câu mở đầu: "How shipping and returns work, wherever you buy from us: here on our website, in our Etsy shop, or on our Custom Orders page." — Cách gửi hàng và đổi trả, dù khách mua ở web, Etsy hay Custom Orders.
+- "U.S. shipping is $5.99, and free from $55. Most pieces list how long they take to make under Details & materials." — Ship trong Mỹ $5.99, miễn phí từ $55. Phần lớn món ghi thời gian làm trong mục Details & materials. (5 món đan chưa ghi: ngựa, hươu cao cổ, Woodland, vịt, cừu.)
+- Dòng cuối: "The short answers are on our Questions & answers page."
+- Mô tả Google: "…website orders ship from Pearland, Texas, and our Vietnam workshop; most Etsy pieces ship tracked from Vietnam, duties included; custom orders ship free in the U.S."
+
+**3. Trang từng món**
+- Mục Shipping & processing chia hai phần: "Orders on this website" và "Pieces from our Etsy shop". Chữ giữ nguyên như cũ, chỉ thêm 2 tiêu đề lấy từ trang Shipping.
+- Câu hứa đổi cho người mua trên web: "If something arrives less than perfect, email us at purrlightstudiollc@gmail.com, or message us on Etsy if you bought it there — we'll make it right." — Nếu món có vấn đề, gửi email; mua trên Etsy thì nhắn qua Etsy. Câu cũ chỉ ghi "nhắn qua Etsy".
+
+**4. Trang Hỏi đáp** (`faq.html`, 18 câu, 6 nhóm). Phần đầu là bảng so sánh ba cách mua:
+- **This website:** trả bằng thẻ trên trang thanh toán Stripe; ship $5.99, miễn phí từ $55; có vấn đề thì gửi email.
+- **Etsy:** trả trên Etsy; thời gian giao thường 10–14 ngày sau khi món rời xưởng; có vấn đề thì nhắn qua Etsy.
+- **Custom Orders:** đặt cọc 50%, trả phần còn lại khi duyệt ảnh; miễn phí ship trong Mỹ hoặc nhận ở Pearland Town Center; hỏng hoặc sai thì shop chịu 100%.
+
+Một số câu trả lời mới chưa có ở trang khác:
+- "Orders on this website ship within the U.S." — Đơn web chỉ gửi trong Mỹ (đúng với trang thanh toán Stripe hiện tại).
+- "Etsy works it out at checkout." — Thuế đơn Etsy do Etsy tính lúc thanh toán.
+- "Yes: any piece with an Add to Cart button." — Mua được ngay trên web với món có nút Add to Cart.
+- "Close, but never identical." — Giống ảnh nhưng không bao giờ y hệt.
+
+**5. Trang cảm ơn sau khi mua trên web.** Phần "What happens next" có 3 bước:
+1. "Your receipt — Our email lists your pieces and your order number."
+2. "Checked by hand — Every piece is checked by hand before it ships."
+3. "Packed and shipped — Orders placed on this website ship from our studio in Pearland, Texas, and our workshop in Vietnam."
+
+**6. Custom Orders.** Dưới "Pay your deposit" có hình hai nửa: "50% deposit, when you order" và "50% balance, when you approve the photo". Chân trang có thêm link "Questions & answers".
+
+**Không đổi chữ, chỉ vẽ lại:**
+- How it works (Custom Orders): thêm hình cho từng bước và sợi chỉ khâu nối các bước.
+- Ba bước đặt mascot ở trang For Business.
+
 ## Đã duyệt
 - 16/12/2026: G9 ("Why we stitch by hand" trên Our Story + link trang chủ), chị nhắn "Đổi hết sang USA & Vietnam, bỏ dòng chất liệu": dải chữ trên cùng, chân trang, meta, llms.txt và các câu thương hiệu đổi sang "Handmade in the USA & Vietnam" / "made by hand in the USA and Vietnam"; bỏ dòng chữ ngắn về chất liệu. Nền dải đổi từ xanh xám sang màu kem (chị nhắn "ok đổi màu kem đi"). Dòng nguồn gốc từng món và câu giao hàng giữ nguyên.
 - 27/11/2026: dòng ghi chú cuối trang xác nhận booth (`DESK_CONFIG.recordLine`), chị nhắn "Ok duyệt dòng chữ mới".

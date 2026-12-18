@@ -246,6 +246,38 @@ Viết theo đúng việc web đang làm, và theo câu trả lời của chị 
 - **Giỏ hàng**, dưới nút Checkout: "By checking out, you agree to our Terms and Privacy policy." — Bấm Checkout là đồng ý Điều khoản và Chính sách quyền riêng tư.
 - **Chân trang mọi trang:** thêm 2 link Privacy và Terms.
 
+## G15. Bớt chữ trên web — CHỜ DUYỆT (18/12/2026, nhánh `claude/cart-textcut` của purrlight-web, commit 2e71815)
+
+Theo yêu cầu của chị ngày 18/12 ("chị thấy text quá nhiều"). Chỉ bỏ hoặc rút ngắn câu có sẵn, không thêm ý mới. Không đụng giá, chính sách, dòng nơi làm và câu của Merlin. Bản đầy đủ (câu cũ, câu mới, lý do): báo cáo rà chữ trong scratchpad `textaudit/REPORT.md`.
+
+- **Mô tả 34 món** (js/products.js): mỗi đoạn còn 1–2 câu (2.178 → 1.000 chữ), vì danh sách "Details & materials" ngay bên dưới đã ghi kích thước, chất liệu, cách giữ, thời gian làm. Các câu cảnh báo giữ nguyên.
+- **Câu trên các trang:**
+  - faq.html: (bỏ) — Bỏ 2 hàng “How long” và “Something wrong?” trong bảng 3 cách mua; câu trả lời đã có ngay bên dưới (How long will my order take? / What if my piece arrives damaged or wrong?).
+  - index.html: "That is why we only make things meant to be kept: soft heirlooms folded into memory boxes, not landfills." — Vì vậy chúng tôi chỉ làm những món để giữ lâu: kỷ vật mềm mại cất trong hộp kỷ niệm, không phải bãi rác.
+  - about.html: "From three photos, we crochet your pet’s markings, eye color and coat." — Từ ba tấm ảnh, chúng tôi móc đúng vằn lông, màu mắt và bộ lông của thú cưng.
+  - about.html: "Made by hand, so size and shape vary a little." — Làm tay nên kích thước và dáng hơi khác nhau một chút.
+  - about.html: "Elinor and Edward take three to four weeks to crochet. Hands are not machines." — Elinor và Edward mất ba đến bốn tuần để móc. Tay người không phải máy.
+  - about.html: "Pieces for a shelf or a memory box." — Những món để bày kệ hoặc cất vào hộp kỷ niệm.
+  - shop.html: "Every piece is a chapter. Good things take stitches." — Mỗi món là một chương truyện. Đồ tốt cần từng mũi khâu.
+  - about.html: "A linen pocket doll has a natural linen body, a cotton dress, soft yarn hair and fiberfill inside. Elizabeth and Mr Darcy are crocheted in cotton blend yarn and filled with polyester fiberfill." — Búp bê bỏ túi có thân vải lanh, váy cotton, tóc len mềm và bông gòn bên trong. Elizabeth và Mr Darcy móc bằng len cotton pha, nhồi bông polyester.
+  - business.html: "We make crochet fiber art and wooden, clay, ceramic and linen pieces by hand." — Chúng tôi làm tay đồ móc len và các món gỗ, đất sét, gốm, vải lanh.
+  - about.html: (bỏ) — Bỏ câu này; giữ tiêu đề “Come say hi” và hai nút.
+  - shipping-returns.html: (bỏ) — Bỏ câu này; giữ tiêu đề “Ready when you are” và hai nút.
+  - custom-orders: (bỏ) — Bỏ câu hướng dẫn; các bước 1–5 đã đánh số. Giữ nguyên câu thuế #tax-note.
+  - index.html: "From one piece to a run for a whole team. Tell us who it’s for; Merlin will make a note." — Từ một món đến cả loạt cho nguyên một nhóm. Cho chúng tôi biết quà tặng ai; Merlin sẽ ghi lại.
+  - shipping-returns.html: "Wherever you buy from us: here, on Etsy, or through Custom Orders." — Dù bạn mua ở đâu: tại web này, trên Etsy hay qua Custom Orders.
+  - faq.html: (bỏ) — Bỏ câu này (trùng câu “How do I reach you?” ngay trên); giữ tiêu đề và nút Email Us.
+  - custom-orders: "Handcrafted keepsakes made from your photos." — Kỷ vật làm tay từ ảnh của bạn.
+  - partners.html: "Earn a commission on every sale you send through TikTok Shop's affiliate program." — Nhận hoa hồng cho mỗi đơn bạn giới thiệu qua chương trình affiliate của TikTok Shop.
+  - shipping-returns.html: (bỏ) — Bỏ câu này; link Questions & answers đã có ở đầu trang và chân trang.
+  - shop.html: "Tell us who it’s for, and we’ll stitch them into being." — Cho chúng tôi biết món quà dành cho ai, chúng tôi sẽ khâu nên hình người ấy.
+  - business.html: "Write to us with the number of pieces you would like, and we reply with a price." — Viết cho chúng tôi số lượng bạn muốn, chúng tôi trả lời kèm giá.
+  - about.html: "Most of our dolls and keepsakes start with yarn or fabric and a pair of hands." — Phần lớn búp bê và kỷ vật của chúng tôi bắt đầu từ len hoặc vải và một đôi tay.
+  - faq.html: "Tap a question for the details." — Chạm vào câu hỏi để xem chi tiết.
+  - custom-orders: "Your pet, in yarn — your markings, your eye color, your coat. A beautiful memorial or a gift they will keep forever." — Thú cưng của bạn bằng len — đúng vằn lông, màu mắt, bộ lông. Một kỷ vật tưởng nhớ đẹp hay món quà giữ mãi.
+- **Chỉ đổi cách trình bày, không đổi chữ:** trang Shipping & returns mỗi câu chính sách xuống một dòng; trang Partners danh sách "Sound like you?" thành từng dòng.
+- Số chữ (phần thân trang, trên điện thoại): trang chủ 371 → 330, Shop 413 → 381, Our Story 711 → 626, Hỏi đáp 465 → 383, Shipping & returns 449 → 412, Custom Orders 931 → 905, For business 176 → 149, trang Bride & Groom 281 → 224.
+
 ## Đã duyệt
 - 18/12/2026: G11 (khung đánh giá Etsy) và G12 (món làm theo đơn không huỷ, không trả vì đổi ý), chị nhắn "Duyệt G11 và G12, Custom Orders giữ nguyên": quy định huỷ của Custom Orders (huỷ trước 5 ngày được hoàn) giữ nguyên.
 - 18/12/2026: G10 (trang Hỏi đáp, các phần quy trình vẽ lại, đổi trả cho đơn web), chị nhắn "Duyệt G10".

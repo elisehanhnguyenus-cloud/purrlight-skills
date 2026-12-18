@@ -226,6 +226,26 @@ Theo quyết định của chị ngày 18/12 ("Món theo đơn ko hoàn ko hủy
 - **Trang từng món** (chỉ 20 món có nhãn Made to order), trong mục Shipping & processing: cùng câu trên.
 - **Trang Hỏi đáp**, câu "Can I return a piece?": câu trả lời ngắn thêm "Made-to-order pieces: no." — Món làm theo đơn: không; phần chi tiết chép lại câu trên.
 
+## G14. Trang Quyền riêng tư, trang Điều khoản, dòng đồng ý dưới nút Checkout — CHỜ DUYỆT (18/12/2026, nhánh `claude/cart-checkout` của purrlight-web, commit 32b875e)
+
+Viết theo đúng việc web đang làm, và theo câu trả lời của chị ngày 18/12: ghi chung thời gian giữ, món làm sẵn được huỷ nếu email trước khi gửi, mẫu PDF chỉ dùng riêng, xác nhận 3 câu (không bán thông tin khách; ảnh và mẫu là của shop; giới hạn trách nhiệm). Ngày hiệu lực: 02/01/2027. Nên nhờ luật sư đọc một lần.
+
+- **Trang Privacy policy (privacy.html):**
+  - Shop chỉ hỏi những gì cần để làm, gửi và hỗ trợ đơn. Thẻ trả qua Stripe hoặc Square nên shop không thấy số thẻ. Web không có công cụ đo lượt xem hay quảng cáo, code của shop không đặt cookie.
+  - Thu gì: đơn web (email, tên, địa chỉ giao trong Mỹ, thẻ, nhập trên trang Stripe); form Custom Orders (tên, email, điện thoại, địa chỉ hoặc tự lấy, giờ nhận, ảnh, ghi chú); quầy hội chợ; email khách gửi; bản sao đơn Etsy; IP đã mã hoá khi thanh toán.
+  - Chia sẻ với: Stripe, Square và Zelle, Tally, Resend, Supabase, Cloudflare, Gmail, Etsy, xưởng Việt Nam và hãng vận chuyển. "Shop không bán, không cho thuê thông tin cá nhân."
+  - Giữ bao lâu: hồ sơ đơn và thanh toán giữ theo luật thuế, kế toán; email, form, ảnh, sổ quầy, bản sao đơn Etsy giữ khi còn cần cho đơn và sổ sách, khách xin thì xoá sớm hơn (trừ khi luật bắt giữ); IP mã hoá tự xoá trong khoảng một tuần.
+  - Khách email để xin bản sao, sửa hoặc xoá thông tin. Web không dành cho trẻ dưới 13 tuổi.
+- **Trang Terms of sale & use (terms.html):**
+  - Món làm tay nên có thể hơi khác ảnh. Giá bằng đô la Mỹ, trả thẻ trên trang Stripe, thuế tính lúc thanh toán. Nếu món vừa hết đúng lúc khách đặt, shop hoàn đủ tiền món đó.
+  - Đổi trả: chép nguyên văn các câu đã duyệt ở trang Shipping & returns, và Custom Orders theo trang Custom Orders.
+  - Mẫu PDF: chỉ dùng riêng, không bán món làm từ mẫu, không chia sẻ, sao chép hay bán lại file. Mua mẫu là không hoàn, trừ khi file lỗi thì shop sửa hoặc hoàn tiền.
+  - Thiết kế, ảnh, chữ trên web thuộc Purrlight Studio LLC. Đánh giá lấy từ shop Etsy.
+  - Trong phạm vi luật cho phép, shop không chịu thiệt hại gián tiếp, trách nhiệm cho một đơn tối đa bằng số tiền khách đã trả; không lấy mất quyền luật cho khách. Áp dụng luật bang Texas.
+- **Trang Shipping & returns**, thêm một dòng: "Want to cancel a ready-made piece? Email us before it ships and we’ll refund it in full." — Muốn huỷ món làm sẵn? Email trước khi gửi hàng, shop hoàn đủ tiền.
+- **Giỏ hàng**, dưới nút Checkout: "By checking out, you agree to our Terms and Privacy policy." — Bấm Checkout là đồng ý Điều khoản và Chính sách quyền riêng tư.
+- **Chân trang mọi trang:** thêm 2 link Privacy và Terms.
+
 ## Đã duyệt
 - 18/12/2026: G11 (khung đánh giá Etsy) và G12 (món làm theo đơn không huỷ, không trả vì đổi ý), chị nhắn "Duyệt G11 và G12, Custom Orders giữ nguyên": quy định huỷ của Custom Orders (huỷ trước 5 ngày được hoàn) giữ nguyên.
 - 18/12/2026: G10 (trang Hỏi đáp, các phần quy trình vẽ lại, đổi trả cho đơn web), chị nhắn "Duyệt G10".

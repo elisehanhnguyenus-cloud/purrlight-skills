@@ -321,3 +321,11 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
 - Khi deploy PDF (README bước 12): bucket `downloads` phải private; setting `downloads_in_test` mặc định false (đơn thử không tải file thật); trang quản lý báo đỏ nếu bucket để công khai.
 - 18/12: G13 đã duyệt ("ok duyệt lên") → 89f687f trên cart-downloads (đã push). Không còn chữ nào chờ duyệt. PDF vẫn chỉ mở bán sau 02/01 (README bước 12, sau khi cart-stock chạy thật; cần chị gửi file PDF qua Drive, không bật chia sẻ công khai).
 
+### 19/12/2026 — bản thử "vintage" (chỉ bản thử, CHƯA vào repo web)
+- Elise gửi themonnacocollection.com làm cảm hứng ("màu sắc thiết kế rất vintage"). Không chép chữ, ảnh hay bố cục của trang đó.
+- Bản thử dựng trong scratchpad (`taste/vintage/css/vintage.css`, nạp sau style.css; có thể mất khi máy làm việc bị thu hồi). Đã gửi Elise 3 ảnh trước/sau, đang chờ chị chọn.
+- Thay đổi: chữ EB Garamond 400 (OFL, @fontsource 5.3.1) cho tiêu đề và đoạn văn, Figtree giữ cho nhãn/nút; góc 2px mọi nơi; nút vuông chữ in hoa giãn chữ (nút chính vẫn màu cam đào); bỏ bóng và nhấc thẻ; ảnh món và danh mục đặt trên "passe-partout" màu (linen #F1E8D8, beret-soft #F4E6CC, sage-soft #E6ECE1, blush-soft #F7E6DF) đệm 8–9%; giá màu mực (berry chỉ còn cho giá sale); nhãn nhỏ màu đồng #7A5A22 (5.9:1); mực #2F2A25, mực nhạt #5C564F; thanh thông báo màu ô liu #4F5A3A (ba lô Merlin); trên điện thoại giảm giãn chữ.
+- Giữ: nền kem, cam đào, logo, ảnh thật của Merlin (tròn), mọi câu chữ và câu ký tên.
+- Inspector của taste-skill: 8 FAIL, phần lớn là thứ Elise thích hoặc phải giữ (nhãn in hoa nhỏ, câu "Sketched by Merlin…", ✦, đường kẻ mảnh); chưa làm lớp chuyển động. Đã chạy: ảnh chụp 1440/390, không lỗi trang, không cuộn ngang. Chưa chạy: 360px, reduced motion, check-site.
+- Nếu Elise chọn: tự host font (woff2 + OFL trong css/fonts.css), áp cho mọi trang khách, chạy đủ kiểm tra HOUSE-RULES B10.
+

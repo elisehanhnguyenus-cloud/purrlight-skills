@@ -328,4 +328,5 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
 - Giữ: nền kem, cam đào, logo, ảnh thật của Merlin (tròn), mọi câu chữ và câu ký tên.
 - Inspector của taste-skill: 8 FAIL, phần lớn là thứ Elise thích hoặc phải giữ (nhãn in hoa nhỏ, câu "Sketched by Merlin…", ✦, đường kẻ mảnh); chưa làm lớp chuyển động. Đã chạy: ảnh chụp 1440/390, không lỗi trang, không cuộn ngang. Chưa chạy: 360px, reduced motion, check-site.
 - Nếu Elise chọn: tự host font (woff2 + OFL trong css/fonts.css), áp cho mọi trang khách, chạy đủ kiểm tra HOUSE-RULES B10.
+- **Elise 19/12: "Dùng bản cũ đi em. Mẫu kiểu sau ko hợp chị."** Giữ thiết kế hiện tại (Fraunces/Figtree, bo tròn, giá berry). Không áp bản vintage; đừng đề xuất lại kiểu này.
 

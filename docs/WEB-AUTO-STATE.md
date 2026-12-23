@@ -330,3 +330,12 @@ trường "Purrlight web" → Network secrets, host `api.supabase.com` (Authoriz
 - Nếu Elise chọn: tự host font (woff2 + OFL trong css/fonts.css), áp cho mọi trang khách, chạy đủ kiểm tra HOUSE-RULES B10.
 - **Elise 19/12: "Dùng bản cũ đi em. Mẫu kiểu sau ko hợp chị."** Giữ thiết kế hiện tại (Fraunces/Figtree, bo tròn, giá berry). Không áp bản vintage; đừng đề xuất lại kiểu này.
 
+### 23/12/2026 — buổi deploy 22/12 BỊ LỠ; đã chuẩn bị xong (chỉ đọc)
+- Lời nhắc 09:00 ngày 22/12 có chạy, nhưng máy làm việc khởi động lại giữa chừng nên em không nhắn chị lúc 9:45 và buổi 10:00 không diễn ra. Chưa ghi gì lên Supabase. Cần hẹn lại với chị.
+- Nhánh: cart-checkout e70bf9d đã nằm trong cart-stock 43c9b9b (không có commit mới). cart-stock: npm test 201/201, SQL 169/169, rollback 143/143, deno check OK, check-site OK.
+- Supabase (23/12 ~18:00 UTC, chỉ đọc): mode test, web_pending 0, 0 giữ hàng còn hạn, 0 đơn thật (5 đơn thử), sync_source_at 2026-12-23 17:45 UTC.
+- pool_hid dự kiến (12 lựa chọn đang tắt trên Etsy sẽ bị ẩn): americana-doll-bag-charm ×3 (giá sỉ), anne-shirley-set ×4, christening-gown-set "embroidery name · White", crochet-feelings-faces ×3 (1 ball…), linen-pocket-doll "E".
+- Khóa Supabase (task #5): đã chạy code khóa mới: square-sync (15/12 20:56), shop-admin (16/12 03:53), shop-webhook (16/12 06:18). CÒN 5 hàm deploy lại: etsy-connect (canary, 302), etsy-sync, etsy-catalog, shop-catalog, shop-checkout. README server bước "Key migration".
+- Món 'made' (câu 2): 20 món badge made-to-order (anne-shirley-set, dashwood-ferrars-set, bennet-darcy-set, ginger-tabby-cat, rosary-charm, george-washington-doll, custom-pet-grand, british-shorthair-cat, crochet-feelings-faces, tuxedo-cat, siamese-cat, crochet-animal-friends-set, saint-joan-of-arc-doll, bride-groom-crochet-couple, white-cat, custom-soccer-doll, angel-portrait-doll, christmas-elf, calico-crochet-cat, photo-ornament-wreath) + maine-coon-cat.
+- Thứ tự buổi (cửa sổ hh:20–hh:40 UTC, tránh job Etsy :15/:45): (1) deploy 5 hàm khóa mới, kiểm 302/403/catalog; (2) chạy lại pre-check; (3) migration 20261217000100 + post-check; (4) cho chị xem pool_hid, bỏ ẩn món chị muốn; (5) chờ dòng "shop sync OK"; (6) deploy shop-admin; (7) đặt 'made' 21 món; (8) đếm thử 2–3 lựa chọn; (9) thử giữ hàng, thanh toán thử, hoàn tiền thử; (10) gộp cart-stock vào cart-checkout. Thang rollback R0–R3 như plan 1.7.
+
